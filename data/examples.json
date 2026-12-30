@@ -1,0 +1,12 @@
+[
+ {"key": "times", "text": "What is 87 × 46?", "label": "Times"},
+ {"key": "stickers", "text": "Omar had 6305 stickers and gave away 2847. How many are left? Reply with only the number.", "label": "A story"},
+ {"key": "plus", "text": "what's 5678+4321", "label": "In a hurry"},
+ {"key": "below", "text": "What is 12 minus 900?", "label": "Below zero"},
+ {"key": "haiku", "text": "Write a haiku about the monsoon.", "label": "Not a sum"},
+ {"key": "larger", "text": "Which is larger, 45 or 78?", "label": "Compare two"},
+ {"key": "three", "text": "What is 7 + 8 + 9?", "label": "Three numbers"},
+ {"key": "phone", "text": "The phone costs 5876 and I get 2124 off. What do I pay? Reply with only the number.", "label": "One it gets wrong", "answer": 3752},
+ {"key": "ninety", "text": "What is 99 + 1?", "calculator": "calculator", "hidden": true},
+ {"key": "ninety_fixed", "text": "What is 99 + 1?", "calculator": "calculator", "off": [[2, 121]], "hidden": true}
+]

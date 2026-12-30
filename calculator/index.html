@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a calculator's mind</title>
+<meta name="claude:search" content="An interactive explainer of a small neural network that does arithmetic. Type a sum and watch the real trained network answer it, see which neurons fire and switch them off, train a tiny network live, map its weak spots, grow it wider, deeper, signed and to four digits while its answers stay the same, and multiply huge numbers step by step. Links to a companion page on grokking and clock-like number codes. Looks like a scientific plate: white pages, crimson and prussian-blue inks, live neuron grids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf2);--soft:light-dark(#5b6172,#9aa3b5);
+ --line:light-dark(#e3e6ee,#262c38);--panel:light-dark(#f5f7fb,#161b23);
+ --red:light-dark(#c1121f,#ff5964);--blue:light-dark(#0b4f8a,#5fb0ff);--off:light-dark(#eceef3,#1e242f);
+ --band:light-dark(#0b4f8a,#0b2440);--bandink:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px}
+p{margin:0 0 .9em;max-width:68ch}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:60ch}
+.soft{color:var(--soft)}
+header.band{background:var(--band);color:var(--bandink);padding-bottom:28px}
+header .lead{color:#cfe0f5}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{scrollbar-width:none;display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+nav a.soon{color:var(--soft)}
+section{border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+button,select,input{font:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.warn{border-color:var(--red);color:var(--red)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=number]{width:5.2em;font-size:clamp(28px,4vw,44px);font-weight:600;padding:4px 8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:center}
+.ops{display:inline-flex;gap:6px}
+.ops button{font-size:26px;width:56px;font-weight:600;padding:0}
+.ops button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 10px}
+.answer{font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1}
+.ok{color:var(--blue)}.bad{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+canvas{display:block;width:100%;touch-action:manipulation}
+.panel{background:var(--panel);border-radius:16px;padding:18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{border-top:3px solid var(--ink);padding-top:10px}
+.steps b{display:block;font-size:19px}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
+.big{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.1}
+.stat{display:flex;flex-direction:column}
+.stat span{font-size:14px;color:var(--soft)}
+.bar{height:10px;background:var(--off);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bar.r i{background:var(--red)}
+.wheel{display:inline-grid;grid-template-rows:repeat(10,26px);gap:2px}
+.wheel button{min-height:26px;height:26px;width:34px;padding:0;font-size:14px;border-radius:6px;background:var(--off);border:0}
+.wheel button[aria-pressed=true]{background:var(--red);color:#fff;font-weight:700}
+.wheels{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.wgroup{display:flex;gap:6px;align-items:flex-end}
+.wgroup .cap{writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;color:var(--soft)}
+.strip{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:14px}
+.strip .g{display:flex;flex-direction:column;gap:4px}
+.strip .g small{font-size:13px;color:var(--soft)}
+.strip .cells{display:flex;gap:2px}
+.strip .cells i{width:14px;height:22px;border-radius:3px;background:var(--off);display:block}
+.strip .cells i.on{background:var(--red)}
+.outs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+.outs .col{display:flex;flex-direction:column;gap:2px}
+.outs .col small{font-size:13px;color:var(--soft);margin-bottom:2px}
+.outs .p{display:grid;grid-template-columns:1.4em 1fr;align-items:center;gap:4px;font-size:13px;line-height:1.1}
+.outs .p .bar{height:8px}
+.outs .p.win{font-weight:700;color:var(--red)}
+.card h3{margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:14px;padding:4px 10px;border-radius:999px;background:var(--off)}
+.chip.on{background:var(--red);color:#fff}
+.wmap{display:grid;grid-template-columns:5.5em repeat(10,minmax(0,1fr));gap:2px;font-size:13px;align-items:center}
+.wmap i{height:18px;border-radius:3px;display:block}
+.tl{display:grid;gap:0}
+.tl .st{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding-bottom:18px;position:relative}
+.tl .st:before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+.tl .st:last-child:before{display:none}
+.tl .dot{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.badge{display:inline-block;font-size:14px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font-weight:600;margin:2px 4px 2px 0}
+.badge.r{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.lab{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tools button{text-align:left;line-height:1.25}
+.tools button small{display:block;color:var(--soft);font-size:13px}
+.prog{height:8px;background:var(--off);border-radius:4px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;width:0;background:var(--blue)}
+input[type=range]{width:100%;accent-color:var(--blue);min-height:44px}
+label{font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hbars{display:grid;gap:10px}
+.hbars .h{display:grid;grid-template-columns:minmax(8em,14em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.hbars .bar{height:18px;border-radius:4px}
+.soonband{background:var(--panel)}
+.soonlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.soonlist div{border-left:3px solid var(--line);padding-left:12px;color:var(--soft)}
+.soonlist b{color:var(--ink);display:block}
+footer{padding:28px max(5vw,16px);font-size:15px;color:var(--soft)}
+#tip{position:fixed;pointer-events:none;z-index:20;background:var(--ink);color:var(--bg);font-size:14px;padding:6px 10px;border-radius:8px;max-width:260px;opacity:0;transition:opacity .1s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Reading the mind of a calculator</h1>
+  <p class="lead">A small neural network learned to add, subtract and multiply. Here you can watch it think, switch parts of its brain off, and grow it into a bigger brain that still gives exactly the same answers. Everything below runs the real trained network, live, in your browser.</p>
+ </div>
+</header>
+<nav aria-label="Chapters"><div class="scroll">
+ <a href="#ask">1 · Ask it</a><a href="#numbers">2 · Numbers in</a><a href="#brain">3 · Inside the brain</a><a href="#learned">4 · How it learned</a><a href="#weak">5 · Weak spots</a><a href="#grow">6 · Growing the brain</a><a href="#negative">7 · Negative numbers</a><a href="#bigger">8 · Bigger numbers</a><a href="#longmul">9 · Long multiplication</a><a href="#found">What we found</a><a href="https://abelbobygh.github.io/calculator-brain-transplant/grokking/">Next: the clock inside →</a>
+</div></nav>
+
+<main>
+<section id="ask" class="band"><div class="wrap">
+ <h2>Ask it a sum</h2>
+ <p class="lead">Type two numbers and pick an operation. The network answers in one pass: the problem lights up its inputs, flows through two layers of 512 neurons each, and comes out as five answer slots.</p>
+ <div class="ask">
+  <input id="qa" type="number" min="0" max="999" value="456" aria-label="First number">
+  <div class="ops" role="group" aria-label="Operation"><button data-op="0" aria-pressed="true">+</button><button data-op="1" aria-pressed="false">−</button><button data-op="2" aria-pressed="false">×</button></div>
+  <input id="qb" type="number" min="0" max="999" value="789" aria-label="Second number">
+  <span class="answer">= <span id="ans">1245</span></span>
+  <button id="rand">Random sum</button>
+ </div>
+ <p id="anote" class="soft">Numbers 0–999 for + and −, 0–99 for ×.</p>
+ <canvas id="net1" height="460" aria-label="The network: inputs, two layers of neurons, outputs"></canvas>
+ <div class="legend"><span><i style="background:var(--red)"></i>firing neuron (brighter = stronger)</span><span><i style="background:var(--off)"></i>silent neuron</span><span><i style="background:var(--ink)"></i>switched off by you</span><span>Hover a neuron to see what it does; click it to switch it off.</span></div>
+ <div class="steps">
+  <div><b>1. Read the digits</b>Each digit switches on one of ten inputs, like keys on a keypad.</div>
+  <div><b>2. Think in two layers</b>Neurons weigh up the inputs. About a third of them fire for any one problem.</div>
+  <div><b>3. Write the answer</b>Five output slots each pick their most likely value: a sign and four digits.</div>
+ </div>
+ <details><summary>Show me the details</summary>
+  <div class="kv"><span>Inputs</span><span>63 switches: 3 digits of a (30), 3 digits of b (30), the operation (3)</span>
+  <span>Hidden layers</span><span>512 → 512 ReLU neurons. A neuron outputs max(0, weighted sum + bias): exactly 0 means silent.</span>
+  <span>Outputs</span><span>42 scores: sign (2) + thousands, hundreds, tens, units (10 each). The highest score in each slot wins.</span>
+  <span>Size</span><span>316,970 learned numbers (weights and biases)</span>
+  <span>Accuracy</span><span>2,009,999 of all 2,010,000 possible problems right. The one miss is 99 + 1 (see chapter 3).</span>
+  <span>Training</span><span>100 epochs, AdamW, weight decay 0.1, on 30% of the + and − problems and the whole times table</span></div>
+ </details>
+</div></section>
+
+<section id="numbers" class="band"><div class="wrap">
+ <h2>How a number gets in</h2>
+ <p class="lead">The network never sees "456" as one number. It sees digits, one switch per possible digit, the way you would write the sum on paper. Click the digits to change the problem.</p>
+ <div class="grid2">
+  <div>
+   <div class="wheels" id="wheels"></div>
+   <div class="strip" id="instrip" aria-label="The 63 input switches"></div>
+  </div>
+  <div class="panel">
+   <h3>Why digits?</h3>
+   <p>Given the raw number 456, the network would have to discover place value by itself. Given digits, the hard part is only the carrying: a 6 and a 9 in the units make 15, so write 5 and carry 1. Chapter 3 shows neurons that do exactly that.</p>
+   <p class="soft" style="margin:0">Each column of ten switches always has exactly one switch on, so 7 of the 63 inputs are on for every problem.</p>
+  </div>
+ </div>
+ <h3 style="margin-top:28px">And how the answer comes out</h3>
+ <p>Each answer slot scores all ten digits; the bar shows how sure the network is. For <span id="outq">456 + 789</span> it is this sure:</p>
+ <div class="outs" id="outs"></div>
+</div></section>
+
+<section id="brain" class="band"><div class="wrap">
+ <h2>Inside the brain</h2>
+ <p class="lead">Every square is one neuron. Pick one to read its card: what it responds to, how often it fires, and what it looks at. Switch neurons off and see what breaks.</p>
+ <div class="grid2">
+  <div>
+   <canvas id="net2" height="560" aria-label="Neuron grids of layer 1 and layer 2"></canvas>
+   <div class="row" style="margin-top:12px">
+    <button id="pCarry">Switch off 10 "carry to the thousands" neurons</button>
+    <button id="pRand">Switch off 10 random neurons</button>
+    <button id="pReset" class="warn">Switch everything back on</button>
+   </div>
+   <div class="panel" style="margin-top:14px">
+    <div class="row" style="justify-content:space-between"><b>Effect of switched-off neurons</b><span id="offcount" class="soft">none switched off</span></div>
+    <div id="effect" class="hbars" style="margin-top:10px"></div>
+   </div>
+  </div>
+  <div class="panel card" id="card" aria-live="polite"></div>
+ </div>
+ <div class="panel" style="margin-top:24px">
+  <h3>Case file: why does it say 99 + 1 = 0?</h3>
+  <div class="grid2">
+   <div>
+    <p>Out of all 2,010,000 problems, the network gets exactly one wrong. On 99 + 1 the hundreds slot is torn between 0 and 1 and picks 0. The culprit is layer-2 neuron <b>N121</b>, a multiplication neuron ("small product") that wrongly fires on this addition and pushes the hundreds slot towards 0.</p>
+    <div class="row"><button id="case" class="primary">Load 99 + 1</button><button id="fix">Switch off N121</button></div>
+   </div>
+   <div><div class="big" id="caseans">99 + 1 = 0</div><p class="soft" id="casenote">Its similar sums (like 98 + 2) are answered with a wide safety margin; 99 + 1 has a margin of −1.7, so it falls just on the wrong side.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="learned" class="band"><div class="wrap">
+ <h2>How it learned: memorising versus understanding</h2>
+ <p class="lead">Train a tiny calculator yourself, right here, on numbers 0–99. It only ever sees some of the problems. Watch what happens on the ones it never saw: addition carries over to new sums, the times table does not.</p>
+ <div class="grid2">
+  <div>
+   <div class="row">
+    <label for="tSize">Neurons per layer</label>
+    <select id="tSize" style="min-height:44px;font-size:16px;border-radius:10px;padding:0 8px"><option>64</option><option selected>128</option><option>256</option></select>
+    <label for="tShare" style="margin-left:8px">Problems it may see: <b id="vShare">60%</b></label>
+    <input id="tShare" type="range" min="20" max="90" step="10" value="60" style="width:160px">
+   </div>
+   <div class="row" style="margin-top:8px"><button id="tGo" class="primary">Start training</button><button id="tReset">Start over</button><span id="tStat" class="soft"></span></div>
+   <svg id="tChart" width="100%" height="260" role="img" aria-label="Accuracy while training"></svg>
+   <div class="legend"><span><i style="background:var(--blue)"></i>+ on sums it saw</span><span><i style="background:var(--blue);opacity:.45"></i>+ on sums it never saw</span><span><i style="background:var(--red)"></i>× on products it saw</span><span><i style="background:var(--red);opacity:.45"></i>× on products it never saw</span></div>
+  </div>
+  <div>
+   <div class="row" style="gap:18px;align-items:flex-start">
+    <div style="flex:1"><b>Addition, 0–99</b><canvas id="tGridA" height="200"></canvas></div>
+    <div style="flex:1"><b>Times table, 0–99</b><canvas id="tGridM" height="200"></canvas></div>
+   </div>
+   <div class="legend"><span><i style="background:var(--blue)"></i>seen, right</span><span><i style="background:var(--red)"></i>never seen, right</span><span><i style="background:var(--off)"></i>wrong</span></div>
+   <p style="margin-top:10px;font-size:15px">Each square is one problem: across is the first number, down the second.</p>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:24px">
+  <h3>The same experiment on the real calculator</h3>
+  <div class="grid2">
+   <div class="row" style="gap:18px;align-items:flex-start">
+    <div style="flex:1"><b>Addition (0–99 part)</b><canvas id="hGridA" height="200"></canvas></div>
+    <div style="flex:1"><b>Times table, 20% held out</b><canvas id="hGridM" height="200"></canvas></div>
+   </div>
+   <div>
+    <div class="row" style="gap:28px"><div class="stat"><b class="big ok">100%</b><span>× products it saw</span></div><div class="stat"><b class="big bad" id="hUnseen">47%</b><span>× products it never saw</span></div><div class="stat"><b class="big ok">100%</b><span>+ sums it never saw</span></div></div>
+    <p style="margin-top:14px">Addition and subtraction follow a rule the network can learn column by column, so it was trained on only 30% of them and gets the other 70% right. The times table has no such rule for this network: it memorises each product. That is why the final calculator trains on the whole times table, and why chapter 9 multiplies big numbers differently.</p>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="weak" class="band"><div class="wrap">
+ <h2>The weak spots</h2>
+ <p class="lead">The network is not equally sure about every answer. Its confidence is the gap between the winning digit's score and the runner-up's. This map shows it for 10,000 sums at once: the darker the red, the less sure it is compared with the other sums on the map.</p>
+ <div class="grid2">
+  <div>
+   <div class="row">
+    <div class="ops" role="group" aria-label="Operation" id="wOps"><button data-op="0" aria-pressed="true">+</button><button data-op="1" aria-pressed="false">−</button></div>
+    <label for="wHa">First number: <b id="vHa">400</b>s</label><input id="wHa" type="range" min="0" max="9" value="4" style="width:120px">
+    <label for="wHb">Second: <b id="vHb">300</b>s</label><input id="wHb" type="range" min="0" max="9" value="3" style="width:120px">
+   </div>
+   <canvas id="wMap" height="520" aria-label="Confidence map"></canvas>
+   <div class="prog"><i id="wBar"></i></div>
+   <p id="wInfo" class="soft">Hover the map to read a single sum.</p>
+  </div>
+  <div>
+   <div class="panel">
+    <h3>The pattern: columns that add up to 9</h3>
+    <p>The diagonal stripes are sums where a column adds up to exactly 9, like 4 + 5. Such a column passes a carry straight through to the next one, so the network must look two columns back. In subtraction the same happens when two digits are equal.</p>
+    <div class="hbars" id="wBars"></div>
+   </div>
+   <p style="margin-top:16px">An earlier version of the calculator made 20 mistakes. 19 of them had a column adding to 9 or equal digits. The final version still has the weak spot but gets everything right, except 99 + 1 from chapter 3.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="grow" class="band"><div class="wrap">
+ <h2>Growing the brain without forgetting</h2>
+ <p class="lead">The central idea of this project: train a small network once, then turn it into a bigger one that starts out giving exactly the same answers. Press the buttons to grow it, step by step, and watch the proof panel.</p>
+ <div class="lab">
+  <div>
+   <canvas id="arch" height="380" aria-label="Shape of the network: one column per layer"></canvas>
+   <div class="legend"><span><i style="background:var(--soft)"></i>original neurons</span><span><i style="background:var(--blue)"></i>added by growth</span><span><i style="background:var(--red)"></i>firing on this sum</span></div>
+   <div class="tools" style="margin-top:14px">
+    <button id="gRecycle">Recycle dead neurons<small>45 never fire; make them copies of working ones</small></button>
+    <button id="gWiden">Widen every layer<small>each neuron gets copies sharing its job</small></button>
+    <button id="gDeepen">Add a layer<small>a new layer that passes everything through</small></button>
+    <button id="gInputs">Add sign inputs<small>room for negative numbers</small></button>
+   </div>
+   <div class="row" style="margin-top:8px"><button id="gUndo">Undo</button><button id="gReset" class="warn">Back to the small network</button></div>
+  </div>
+  <div class="panel">
+   <h3>Proof panel</h3>
+   <div class="kv" style="font-size:16px">
+    <span>Shape</span><span id="pShape"></span>
+    <span>Learned numbers</span><span id="pParams"></span>
+    <span>Zero weights</span><span id="pZeros"></span>
+   </div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+   <div class="row" style="justify-content:space-between"><span>Small network</span><b id="pSmall"></b></div>
+   <div class="row" style="justify-content:space-between"><span>Grown network</span><b id="pBig"></b></div>
+   <div class="row" style="justify-content:space-between"><span class="soft">Largest difference in any output score</span><span id="pDiff"></span></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+   <button id="pCheck" class="primary" style="width:100%">Check 2,000 sums on both networks</button>
+   <div class="prog"><i id="pBar"></i></div>
+   <div id="pRes" class="soft">Not checked yet.</div>
+   <p id="pLog" style="margin:12px 0 0;font-size:15px"></p>
+  </div>
+ </div>
+
+ <div class="grid2" style="margin-top:36px">
+  <div>
+   <h3>Build your own bigger network</h3>
+   <p>Choose a size. The small network is copied into it exactly: recycle, add layers, then widen.</p>
+   <label for="sDepth">Layers: <b id="vDepth">4</b></label>
+   <input id="sDepth" type="range" min="2" max="6" step="1" value="4">
+   <label for="sWidth">Neurons per layer: <b id="vWidth">1024</b></label>
+   <input id="sWidth" type="range" min="1024" max="2048" step="512" value="1024">
+   <button id="sGrow" class="primary">Grow it</button>
+  </div>
+  <div class="panel">
+   <h3>How each step keeps the answers</h3>
+   <p><b>Widen.</b> A neuron and its copy fire identically. If the original sent weight w onward, the copies send 0.3w and 0.7w: same total.</p>
+   <p><b>Add a layer.</b> The new layer holds every signal twice, as +x and −x after a random rotation. Since ReLU(x) − ReLU(−x) = x, the next layer can rebuild exactly what it saw before. Every new weight is non-zero, so all of them can learn later.</p>
+   <p style="margin:0"><b>Recycle and new inputs.</b> Dead neurons and the new sign inputs contribute nothing on the old problems, so we can rewire them freely.</p>
+  </div>
+ </div>
+
+ <h3 style="margin-top:40px">Why grow instead of training a big network from scratch?</h3>
+ <p>We taught both a grown 4-layer network (3.26 million numbers) and the same network from random weights a new skill: 3-digit × 1-digit multiplication, on top of the old ones.</p>
+ <div class="grid2">
+  <div><svg id="race" width="100%" height="320" role="img" aria-label="Learning curves of the grown and the from-scratch network"></svg>
+   <div class="legend"><span><i style="background:var(--blue)"></i>grown from the small network</span><span><i style="background:var(--red)"></i>trained from scratch</span><span>dashed: old skills (+, −, ×)</span></div></div>
+  <div>
+   <div class="row" style="gap:28px">
+    <div class="stat"><b class="big ok">35</b><span>epochs to 99%, grown</span></div>
+    <div class="stat"><b class="big bad">58</b><span>epochs to 99%, from scratch</span></div>
+   </div>
+   <p style="margin-top:14px">The grown network kept 100% on its old skills from the first epoch; the scratch network had to learn them too. In the end both reach the same quality (99.71% vs 99.58% on unseen new problems), so the gain is speed and not forgetting, not a better final model.</p>
+   <h3 style="margin-top:18px">After 30 epochs (3 runs each)</h3>
+   <div class="hbars" id="seeds"></div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:40px">The growth timeline of this project</h3>
+ <div class="tl" id="timeline"></div>
+</div></section>
+
+<section id="negative" class="band"><div class="wrap">
+ <h2>Negative numbers: the XOR puzzle</h2>
+ <p class="lead">We gave the calculator two new inputs, "the first number is negative" and "the second is negative", and trained it a little more. It now handles −999 to 999 and gets all 8,031,603 signed problems right.</p>
+ <div class="ask">
+  <input id="nA" type="number" min="-999" max="999" value="-456" aria-label="First number">
+  <div class="ops" role="group" aria-label="Operation" id="nOps"><button data-op="0" aria-pressed="true">+</button><button data-op="1" aria-pressed="false">−</button><button data-op="2" aria-pressed="false">×</button></div>
+  <input id="nB" type="number" min="-999" max="999" value="789" aria-label="Second number">
+  <span class="answer">= <span id="nAns"></span></span>
+ </div>
+ <p id="nNote" class="soft"></p>
+ <div class="grid2">
+  <div>
+   <h3>Why it is a puzzle</h3>
+   <p>−456 + 789 is really 789 − 456. So the network must first ask: <b>do the two signs differ?</b> If they do, an addition becomes a subtraction of the sizes. "Exactly one is negative" is the famous XOR, which no single layer of weights can work out from the two sign inputs alone. The table shows your sum with all four sign combinations:</p>
+   <div id="nXor"></div>
+  </div>
+  <div class="panel">
+   <h3>Where the answer appears</h3>
+   <p style="font-size:15px">A linear probe tries to read a fact straight off a layer. 50% is guessing.</p>
+   <div id="nProbe" class="hbars"></div>
+   <h3 style="margin-top:18px">Switch neurons in layer 2</h3>
+   <div id="nSwitch" class="hbars"></div>
+  </div>
+ </div>
+ <p style="margin-top:18px">The old carry neurons survived the extra training: the tens-carry neuron N114 kept 86% of its firing pattern. Learning signs took 13 epochs when growing from the trained calculator, 41 from scratch.</p>
+</div></section>
+
+<section id="bigger" class="band"><div class="wrap">
+ <h2>Bigger numbers: growing a fourth digit</h2>
+ <p class="lead">To go past 999 the network needs ten more input switches for each number and one more answer digit. We grow them so that every old answer stays the same, then train on less than half a percent of the new problems.</p>
+ <div class="ask">
+  <input id="bA" type="number" min="-9999" max="9999" value="4567" aria-label="First number">
+  <div class="ops" role="group" aria-label="Operation" id="bOps"><button data-op="0" aria-pressed="true">+</button><button data-op="1" aria-pressed="false">−</button><button data-op="2" aria-pressed="false">×</button></div>
+  <input id="bB" type="number" min="-9999" max="9999" value="-1234" aria-label="Second number">
+ </div>
+ <div class="steps" id="bCards"></div>
+ <div class="row" style="margin-top:14px"><button id="bCheck">Check the grown network on 2,000 old problems</button><span id="bRes" class="soft"></span></div>
+ <div class="grid2" style="margin-top:28px">
+  <div>
+   <div class="row" style="gap:28px"><div class="stat"><b class="big ok" id="bN">799,959,603</b><span>problems checked, every one</span></div><div class="stat"><b class="big ok" id="bW">0</b><span>wrong</span></div><div class="stat"><b class="big">0.45%</b><span>of them seen in training</span></div></div>
+   <h3 style="margin-top:18px">Right by length of the longer number</h3>
+   <div class="hbars" id="bLen"></div>
+  </div>
+  <div><svg id="bCurve" width="100%" height="220" role="img" aria-label="Accuracy during training of the 4-digit network"></svg><p class="soft" style="font-size:15px">Accuracy during the 40 epochs of training. It starts at 47% because every problem with up to 3-digit numbers is already right.</p></div>
+ </div>
+</div></section>
+
+<section id="longmul" class="band"><div class="wrap">
+ <h2>Long multiplication: huge numbers, done by the network</h2>
+ <p class="lead">The network only knows its times table up to 99. But that is all you need for long multiplication on paper. A fixed procedure walks through the columns; every single product and sum is asked of the network.</p>
+ <div class="ask">
+  <input id="mA" type="text" value="-12345" aria-label="First number" style="width:9em;font-size:clamp(22px,3vw,34px);font-weight:600;padding:4px 8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:right">
+  <span class="answer">×</span>
+  <input id="mB" type="text" value="6789" aria-label="Second number" style="width:9em;font-size:clamp(22px,3vw,34px);font-weight:600;padding:4px 8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:right">
+  <button id="mGo" class="primary">Multiply step by step</button><button id="mStep">Next step</button><button id="mAll">Show all</button>
+ </div>
+ <p id="mNote" class="soft">Any length; the shorter number may have up to 11 digits.</p>
+ <div class="grid2">
+  <div class="panel"><div id="mPaper" style="overflow-x:auto"></div></div>
+  <div><b>The network's steps</b><div id="mLog" style="max-height:340px;overflow:auto;font-size:15px;margin-top:6px"></div></div>
+ </div>
+ <h3 style="margin-top:28px">Checked</h3>
+ <div class="hbars" id="mVer"></div>
+ <p class="soft" style="font-size:15px">Every step is a problem the network was checked on exhaustively, so the product is right whenever the column sums stay at or below 999. They do whenever the shorter number has at most 11 digits. The procedure itself is written by hand: the network supplies the arithmetic, not the method.</p>
+</div></section>
+
+<section id="found" class="band"><div class="wrap">
+ <h2>What we found</h2>
+ <div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+  <div><b>Its neurons have readable jobs</b>Carries, borrows and "is the answer negative?" each have neurons you can point to, and switching them off breaks exactly that job.</div>
+  <div><b>Its one mistake has a cause</b>99 + 1 fails because a multiplication neuron leaks into addition; switching it off fixes the answer.</div>
+  <div><b>It understands + and −, memorises ×</b>Rules carry over to unseen problems; the times table does not.</div>
+  <div><b>Small networks can grow</b>Wider, deeper, with signs, with a fourth digit: each time the bigger network starts with exactly the small one's answers, and learns the new skill faster.</div><div><b>Next: the clock inside</b><a href="https://abelbobygh.github.io/calculator-brain-transplant/grokking/">A companion page</a>: a tiny transformer groks a + b mod 97 by growing clocks. Does this calculator use a mod-10 clock, and does its multiplication ever grok?</div>
+ </div>
+</div></section>
+
+</main>
+<footer><div class="wrap">Capstone project: Reading the Mind of a Calculator: Probing Internal Representations in Arithmetic Neural Networks. Abel N Boby, Devika CK, Hanna Steve.</div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script src="data/model_small.js"></script>
+<script src="data/model_signed.js"></script>
+<script src="data/model_d4.js"></script>
+<script src="data/facts.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="chapters.js"></script>
+</body>
+</html>
