@@ -1,0 +1,14 @@
+{
+  "deep_wide_scratch": {
+    "original_task_all_problems_exact": 1.0,
+    "99+1": 100,
+    "train_seconds": 379.3346767425537,
+    "epoch": 130,
+    "seconds": 379.3346767425537,
+    "new_train": 1.0,
+    "new_heldout": 0.9957777777777778,
+    "old_val_+": 1.0,
+    "old_val_-": 1.0,
+    "old_val_*": 1.0
+  }
+}

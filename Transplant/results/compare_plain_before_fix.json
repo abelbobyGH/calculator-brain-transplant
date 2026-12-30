@@ -1,0 +1,125 @@
+{
+ "qwen": {
+  "examples": [
+   "What is 4921 + 4273? said '4921 + 4273 = 9294', right is 9194",
+   "What is 4066 + 7892? said 'To solve the problem of adding 4066 and 7892, you simply add the two numbers together:\\n\\n4066 + 7892 = 11', right is 11958",
+   "What is 5916 + 3006? said '5916 + 3006 = 9922', right is 8922",
+   "What is 6822 + 7987? said '6822 + 7987 = 14819', right is 14809",
+   "What is 7599 - 9989? said '7599 - 9989 = -2380', right is -2390",
+   "What is 8097 - 2198? said '8097 - 2198 equals 5909.', right is 5899",
+   "What is 3882 - 6582? said '3882 - 6582 equals -2600.', right is -2700",
+   "What is 1979 - 5732? said '1979 - 5732 is a negative number, which means it is less than 0.', right is -3753",
+   "What is 26 * 91? said '26 * 91 = 2346', right is 2366",
+   "What is 77 * 75? said '77 * 75 equals 5525.', right is 5775",
+   "What is 51 * 83? said '51 * 83 equals 4283.', right is 4233",
+   "What is 75 * 83? said '75 * 83 = 6,125', right is 6225"
+  ],
+  "+": {
+   "right": 267,
+   "of": 300,
+   "interval": [
+    0.85,
+    0.921
+   ]
+  },
+  "-": {
+   "right": 248,
+   "of": 300,
+   "interval": [
+    0.78,
+    0.865
+   ]
+  },
+  "*": {
+   "right": 186,
+   "of": 300,
+   "interval": [
+    0.564,
+    0.673
+   ]
+  }
+ },
+ "transplant": {
+  "examples": [
+   "What is 4921 + 4273? said '4921 + 4273 = 9294', right is 9194",
+   "What is 4546 + 9584? said 'To solve the problem of adding 4546 and 9584, you simply add the two numbers together:\\n\\n4546 + 9584 = 14', right is 14130",
+   "What is 4198 + 9902? said 'To solve the problem of adding 4198 and 9902, you simply add the two numbers together:\\n\\n4198 + 9902 = 14', right is 14100",
+   "What is 4949 + 7701? said 'To solve the problem of adding 4949 and 7701, you simply add the two numbers together:\\n\\n4949 + 7701 = 12', right is 12650",
+   "What is 7599 - 9989? said '7599 - 9989 = -2380', right is -2390",
+   "What is 8097 - 2198? said '8097 - 2198 equals 5909.', right is 5899",
+   "What is 2635 - 4467? said '2635 - 4467 equals -732.', right is -1832",
+   "What is 8741 - 7452? said '8741 - 7452 equals 2289.', right is 1289",
+   "What is 27 * 82? said '27 * 82 = 2234', right is 2214"
+  ],
+  "+": {
+   "right": 289,
+   "of": 300,
+   "interval": [
+    0.936,
+    0.979
+   ],
+   "gate_open": 215,
+   "right_when_open": 215
+  },
+  "-": {
+   "right": 259,
+   "of": 300,
+   "interval": [
+    0.82,
+    0.898
+   ],
+   "gate_open": 85,
+   "right_when_open": 85
+  },
+  "*": {
+   "right": 299,
+   "of": 300,
+   "interval": [
+    0.981,
+    0.999
+   ],
+   "gate_open": 299,
+   "right_when_open": 299
+  }
+ },
+ "finetuned": {
+  "examples": [
+   "What is 1454 + 3749? said '5103', right is 5203",
+   "What is 6235 + 4703? said '11938', right is 10938",
+   "What is 4921 + 4273? said '9294', right is 9194",
+   "What is 6079 + 1961? said '7040', right is 8040",
+   "What is 8097 - 2198? said '5909', right is 5899",
+   "What is 6036 - 1687? said '4359', right is 4349",
+   "What is 8741 - 7452? said '309', right is 1289",
+   "What is 4146 - 3970? said '166', right is 176",
+   "What is 26 * 91? said '2346', right is 2366",
+   "What is 86 * 47? said '4082', right is 4042",
+   "What is 29 * 73? said '2137', right is 2117",
+   "What is 73 * 62? said '4516', right is 4526"
+  ],
+  "+": {
+   "right": 269,
+   "of": 300,
+   "interval": [
+    0.857,
+    0.926
+   ]
+  },
+  "-": {
+   "right": 266,
+   "of": 300,
+   "interval": [
+    0.846,
+    0.918
+   ]
+  },
+  "*": {
+   "right": 230,
+   "of": 300,
+   "interval": [
+    0.716,
+    0.811
+   ]
+  }
+ }
+}

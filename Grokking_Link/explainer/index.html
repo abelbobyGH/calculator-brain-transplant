@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The clock inside</title>
+<meta name="claude:search" content="An interactive companion to a calculator explainer: a small transformer learns a + b mod 97 and suddenly generalises (grokking). Pick two numbers and watch the real trained model add them with three clock faces, switch clocks off, scrub through training to see the clocks form, then compare with how a decimal calculator network stores digits and whether its multiplication ever groks. White pages, crimson and prussian-blue inks, live dials and grids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf2);--soft:light-dark(#5b6172,#9aa3b5);
+ --line:light-dark(#e3e6ee,#262c38);--panel:light-dark(#f5f7fb,#161b23);
+ --red:light-dark(#c1121f,#ff5964);--blue:light-dark(#0b4f8a,#5fb0ff);--off:light-dark(#eceef3,#1e242f);
+ --band:light-dark(#0b4f8a,#0b2440);--bandink:#ffffff;
+ --mem:light-dark(#fbe7e8,#2a1619);--grk:light-dark(#fff3cf,#2b2614);--cln:light-dark(#e3f0fa,#13202c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px}
+p{margin:0 0 .9em;max-width:68ch}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:62ch}
+.soft{color:var(--soft)}
+.small{font-size:15px}
+header.band{background:var(--band);color:var(--bandink);padding-bottom:28px}
+header .lead{color:#cfe0f5}
+header a{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{scrollbar-width:none;display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+section{border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.grid3{grid-template-columns:minmax(0,1fr)}}
+button,select,input{font:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=number]{width:3.4em;font-size:clamp(28px,4vw,44px);font-weight:600;padding:4px 8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:center}
+input[type=range]{width:100%;accent-color:var(--blue);min-height:44px}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0 6px;font-size:clamp(28px,4vw,44px);font-weight:600}
+.answer{font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1}
+.ok{color:var(--blue)}.bad{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.panel{background:var(--panel);border-radius:16px;padding:18px}
+canvas{display:block;width:100%}
+svg{display:block;width:100%;overflow:visible}
+.dial{text-align:center}
+.dial b{display:block;font-size:16px}
+.dial small{display:block;font-size:14px;color:var(--soft);line-height:1.3}
+.badge{display:inline-block;font-size:14px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font-weight:600;margin:2px 4px 2px 0}
+.badge.r{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hbars{display:grid;gap:8px}
+.hbars .h{display:grid;grid-template-columns:minmax(7em,13em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px}
+.bar{height:16px;background:var(--off);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bar.r i{background:var(--red)}
+.bar.s i{background:var(--soft)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin:10px 0}
+.stat{display:flex;flex-direction:column}
+.stat span{font-size:14px;color:var(--soft)}
+.big{font-size:clamp(26px,3.2vw,38px);font-weight:700;line-height:1.1}
+.phase{font-size:15px;font-weight:600;padding:3px 10px;border-radius:999px}
+.ph0{background:var(--mem)}.ph1{background:var(--grk)}.ph2{background:var(--cln)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.steps div{border-top:3px solid var(--ink);padding-top:10px}
+.steps b{display:block;font-size:19px}
+.spec{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--line)}
+.spec i{flex:1;background:var(--off);border-radius:2px 2px 0 0;min-height:1px}
+.spec i.k{background:var(--red)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:150px;border-bottom:1px solid var(--line)}
+.cols div{display:flex;gap:3px;align-items:flex-end;height:100%}
+.cols i{flex:1;border-radius:2px 2px 0 0}
+.mulgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;text-align:center}
+.mulgrid div{border-radius:10px;padding:8px 4px;background:var(--panel)}
+.mulgrid b{display:block;font-size:clamp(24px,3vw,34px)}
+.mulgrid small{display:block;font-size:13px;color:var(--soft);line-height:1.3}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{padding:28px max(5vw,16px);font-size:15px;color:var(--soft)}
+#load{font-size:15px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>The clock inside</h1>
+  <p class="lead">A tiny transformer was taught a + b mod 97, adding on a clock face with 97 hours, using only 40% of all possible sums. For 700 epochs it only memorised. Then, within about 250 epochs, it suddenly got the sums it had never seen right as well. This is called grokking. Here is the real trained model, the three clocks it grew, and what this tells us about the calculator network. <a href="https://abelbobygh.github.io/calculator-brain-transplant/calculator/">Back to the calculator explainer</a>.</p>
+ </div>
+</header>
+<nav aria-label="Chapters"><div class="scroll">
+ <a href="#clock">1 · Add on a clock</a><a href="#grok">2 · Watch it grok</a><a href="#forming">3 · Clocks forming</a><a href="#inside">4 · Probes and features</a><a href="#digits">5 · The calculator's digits</a><a href="#times">6 · Does × grok?</a><a href="#found">What we found</a>
+</div></nav>
+
+<main>
+<section id="clock" class="band"><div class="wrap">
+ <h2>Add two numbers on three clocks</h2>
+ <p class="lead">Pick two numbers from 0 to 96. Each dial shows where the trained model's embedding puts all 97 numbers. Every dial is a clock, turning at a different speed: 1, 9 or 37 steps per hour. The model turns the hand to a, turns it further by b, and reads off where it lands.</p>
+ <div class="grid2">
+  <div>
+   <div class="ask"><input id="qa" type="number" min="0" max="96" value="58" aria-label="First number"> + <input id="qb" type="number" min="0" max="96" value="71" aria-label="Second number"> <span class="soft">mod 97 =</span> <span id="qAns" class="answer">32</span></div>
+   <p id="qNote" class="small soft" style="margin-bottom:14px"></p>
+   <div class="grid3" id="dials"></div>
+   <div class="legend"><span><i style="background:var(--blue)"></i>hands at a and at b</span><span><i style="background:var(--red)"></i>hand at the answer the model gives</span><span><i style="background:linear-gradient(90deg,#d33,#db3,#3b5,#38d,#a3d)"></i>the 97 numbers, coloured by where a perfect clock would put them</span></div>
+  </div>
+  <div class="panel">
+   <h3>Switch clocks off</h3>
+   <p class="small">These buttons cut a clock out of the real model's number embedding, then run the model again in your browser.</p>
+   <div class="row" id="abl"></div>
+   <div class="stats">
+    <div class="stat"><span>model's answer</span><b id="mAns" class="big">32</b></div>
+    <div class="stat"><span>confidence</span><b id="mConf" class="big">99%</b></div>
+    <div class="stat"><span>right on all 9,409 sums</span><b id="mAll" class="big">…</b></div>
+   </div>
+   <svg id="logitSvg" height="150" role="img" aria-label="Model score for each possible answer 0 to 96"></svg>
+   <p class="small soft" style="margin-top:6px">Score for every possible answer 0–96 (the bar for the right answer is red). With all clocks on, the right answer stands clearly above the other 96.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="grok" class="band"><div class="wrap">
+ <h2>Watch it grok</h2>
+ <p class="lead">Each square below is one sum: a across, b down. It is blue if the model gets it right and it was in the training set, red if it gets it right without ever having seen it, and grey if it gets it wrong. Drag through training, or press play.</p>
+ <div class="row" style="margin-bottom:6px"><button id="play" class="primary">Play training</button><span id="phase" class="phase ph0">memorising</span><b id="epLab">epoch 0</b></div>
+ <input id="ep" type="range" min="0" max="95" value="0" aria-label="Training checkpoint">
+ <div class="grid2" style="margin-top:12px">
+  <div>
+   <svg id="curve" height="260" role="img" aria-label="Training and validation accuracy over epochs"></svg>
+   <div class="legend"><span><i style="background:var(--blue)"></i>training sums (40%)</span><span><i style="background:var(--red)"></i>never-seen sums (60%)</span><span><i style="background:var(--mem)"></i>memorising</span><span><i style="background:var(--grk)"></i>grokking</span><span><i style="background:var(--cln)"></i>clean-up</span></div>
+   <div class="stats">
+    <div class="stat"><span>training sums right</span><b id="sTr" class="big ok">…</b></div>
+    <div class="stat"><span>never-seen sums right</span><b id="sVa" class="big bad">…</b></div>
+    <div class="stat"><span id="sAskL">58 + 71 at this epoch</span><b id="sAsk" class="big">…</b></div>
+   </div>
+  </div>
+  <div><canvas id="pairGrid" aria-label="97 by 97 grid of sums coloured by correctness"></canvas><p class="small soft" style="margin-top:6px">Across: a from 0 to 96. Down: b from 0 to 96. The sum you picked in chapter 1 is outlined.</p></div>
+ </div>
+</div></section>
+
+<section id="forming" class="band"><div class="wrap">
+ <h2>The clocks form before the jump</h2>
+ <p class="lead">The same slider controls this chapter. The rings place every number's embedding on the three clock faces of the finished model. Each dot is coloured by where a perfect clock would put it, so a finished clock shows the colours in rainbow order around the ring. At the start they are a mixed cloud. The rings take shape during the long memorising stretch, before the jump in accuracy.</p>
+ <input id="ep2" type="range" min="0" max="95" value="0" aria-label="Training checkpoint (same as above)">
+ <div class="grid3" id="rings" style="margin-top:10px"></div>
+ <div class="grid2" style="margin-top:24px">
+  <div>
+   <h3>How much of the embedding is clock</h3>
+   <div class="spec" id="spec" role="img" aria-label="Share of the number embedding at each of 48 frequencies"></div>
+   <div class="ticks"><span>k = 1</span><span>frequency (steps per hour)</span><span>k = 48</span></div>
+   <p class="small soft" style="margin-top:8px">Red bars are the five frequencies the finished model keeps (k = 1, 2, 9, 23, 37). At the start every frequency gets about 2%.</p>
+  </div>
+  <div class="panel">
+   <h3>Cut out the clocks at this epoch</h3>
+   <div class="hbars" id="ablBars"></div>
+   <p class="small soft" style="margin-top:10px">After grokking, removing the five clock frequencies drops the model to guessing (1% is chance). Keeping only them keeps most of its skill. Before grokking neither change matters much, because there is no clock yet to remove.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="inside" class="band"><div class="wrap">
+ <h2>Probes and sparse features see it coming</h2>
+ <p class="lead">A linear probe is a straight-line reader trained on the model's inner activation (the vector the answer is read from). If it can read the answer clock cos(w·(a+b)), the clock is there in the activation. The marker follows the slider above.</p>
+ <div class="grid2">
+  <div>
+   <svg id="probeSvg" height="280" role="img" aria-label="Probe accuracy over training"></svg>
+   <div class="legend" id="probeLeg"></div>
+  </div>
+  <div>
+   <h3>What the sparse autoencoder found</h3>
+   <p class="small">A sparse autoencoder rewrites the activation as a few active "features" out of 512. For each feature we asked: does it read one single clock frequency?</p>
+   <div class="hbars" id="saeBars"></div>
+   <h3 style="margin-top:18px">Final model: which clock each feature reads</h3>
+   <div class="hbars" id="saeK"></div>
+   <p class="small soft" style="margin-top:10px">All single-clock features sit on k = 1, 9 or 37, the three clocks the answer is built from, and none on the other 45 frequencies. Limit: no single feature means "the answer is s". Each one covers an arc of one clock.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="digits" class="band"><div class="wrap">
+ <h2>Does the calculator use a mod-10 clock?</h2>
+ <p class="lead">Adding a column of digits is clock arithmetic too: the units answer is (a + b) mod 10. So does the calculator lay out the ten answer digits on a ring? Each dot below is the calculator's average activation for one answer digit (0–9), squeezed down to two dimensions.</p>
+ <div class="row" style="margin-bottom:12px">
+  <span class="soft small">layer</span><span class="row" id="cLayer"></span><span class="soft small">answer column</span><span class="row" id="cCol"></span>
+ </div>
+ <div class="grid2">
+  <div><svg id="pcaSvg" height="320" role="img" aria-label="Ten answer-digit averages, joined in order 0 to 9"></svg><p id="pcaNote" class="small soft"></p></div>
+  <div>
+   <h3>Fourier spectrum of the ten digits</h3>
+   <div class="cols" id="cSpec"></div>
+   <div class="ticks"><span>k=1</span><span>k=2</span><span>k=3</span><span>k=4</span><span>k=5 (even/odd)</span></div>
+   <div class="legend"><span><i style="background:var(--red)"></i>calculator</span><span><i style="background:var(--soft)"></i>one-hot code (no structure)</span><span><i style="background:var(--blue)"></i>number line</span></div>
+   <p class="small" style="margin-top:12px">A clean clock would be one tall red bar. The transformer puts <b>99%</b> into 3 of its 48 frequencies. The calculator spreads its digits over 2–3 of the 5 frequencies. It also keeps the raw column sum (0–19) on a <b>number line</b>, because "is it 10 or more?" decides the carry. Verdict: a partial clock, not a clean one.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="times" class="band"><div class="wrap">
+ <h2>Does multiplication grok? No</h2>
+ <p class="lead">The calculator memorised its times table: right on the pairs it trained on, ~47% on the 20% it never saw. Grokking needs strong weight decay and very long training, so we gave it both: 100,000–200,000 full-batch steps at three strengths. The unseen line never jumps.</p>
+ <div class="grid2">
+  <div>
+   <svg id="mulSvg" height="280" role="img" aria-label="Seen and unseen multiplication accuracy over training steps"></svg>
+   <div class="legend" id="mulLeg"></div>
+  </div>
+  <div>
+   <h3>Which answer digits carry over to unseen pairs</h3>
+   <div class="row" id="mulRun" style="margin-bottom:6px"></div>
+   <div class="mulgrid" id="mulDig"></div>
+   <p class="small" style="margin-top:12px">The units digit only needs the two units digits (3 × 7 ends in 1), and all 100 such pairs are in training, so it carries over perfectly. The thousands digit is mostly "how big is it". The middle digits need partial products added together with carries, a real multi-step method, and the network never finds it.</p>
+   <p class="small soft">We can't rule out a much later jump: the best run's tens digit was still creeping up at 200,000 steps.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="found" class="band"><div class="wrap">
+ <h2>What we found</h2>
+ <div class="steps">
+  <div><b>Grokking, reproduced</b>Never-seen sums stay at 15–38% for about 800 epochs, then reach 96.5% by epoch 1000.</div>
+  <div><b>It adds with clocks</b>79% of the number embedding ends up in 5 of 48 frequencies. Cutting them out drops accuracy to 2%.</div>
+  <div><b>The clock comes first</b>Probes see the answer clock forming from about epoch 100. Sparse features turn into clock readers from about epoch 700, before the jump.</div>
+  <div><b>The calculator: partly a clock</b>Rough loops and an even/odd split, but carries need a number line, so it is no clean mod-10 clock.</div>
+  <div><b>× does not grok</b>Three long runs reach 29–47% on unseen pairs, no better than before.</div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap">Capstone project: Reading the Mind of a Calculator: Probing Internal Representations in Arithmetic Neural Networks. Abel N Boby, Devika CK, Hanna Steve. Method after Nanda et al., "Progress measures for grokking via mechanistic interpretability" (2023).</div></footer>
+
+<script src="data/grok_facts.js"></script>
+<script src="data/grok_clock.js"></script>
+<script src="data/grok_preds.js"></script>
+<script src="data/grok_weights.js"></script>
+<script>
+{
+const G = window.GROK, P = G.P, $ = id => document.getElementById(id);
+const pct = (v, d = 1) => (v * 100).toFixed(d) + "%";
+const unb64 = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const colOf = n => { const el = document.createElement("i"); el.style.color = `var(${n})`; document.body.appendChild(el); const c = getComputedStyle(el).color; el.remove(); return c; };
+let C = {};
+const readColors = () => { C = { red: colOf("--red"), blue: colOf("--blue"), off: colOf("--off"), soft: colOf("--soft"), ink: colOf("--ink"), line: colOf("--line") }; };
+readColors();
+const fit = (cv, h) => { const w = cv.clientWidth || 300, d = devicePixelRatio || 1; cv.width = w * d; cv.height = h * d; cv.style.height = h + "px"; const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); return [c, w]; };
+
+/* ---------- data ---------- */
+const PR = window.GROK_PREDS, EPOCHS = PR.epochs, NCK = EPOCHS.length;
+const preds = unb64(PR.preds, Uint8Array), isTrain = unb64(PR.is_train, Uint8Array);
+const CL = window.GROK_CLOCK, clockXY = unb64(CL.xy, Int8Array), CLOCKS = CL.clocks;
+const CK = G.ckpts;                                // same checkpoints as EPOCHS
+const ckIndex = e => EPOCHS.indexOf(e);
+const phaseOf = e => e < G.phases.g0 ? 0 : e < G.phases.g1 ? 1 : 2;
+const PHN = ["memorising", "grokking", "clean-up"];
+
+/* ---------- the live model (real weights, forward pass in JS) ---------- */
+const WM = window.GROK_WEIGHTS, BASIS = unb64(WM.basis, Float32Array);
+function loadModel(rec) {
+  const flat = unb64(rec.w, Float32Array), m = {}; let o = 0;
+  rec.names.forEach((n, i) => { const sz = rec.shapes[i].reduce((a, b) => a * b, 1); m[n] = flat.subarray(o, o + sz); o += sz; });
+  return m;
+}
+const MODELS = {}; WM.epochs.forEach(e => MODELS[e] = loadModel(WM.models[e]));
+const D = 128, H = 4, HD = 32;
+function ln(x, w, b) { let mu = 0; for (const v of x) mu += v; mu /= D; let va = 0; for (const v of x) va += (v - mu) ** 2; va /= D; const s = 1 / Math.sqrt(va + 1e-3), y = new Float32Array(D); for (let i = 0; i < D; i++) y[i] = (x[i] - mu) * s * w[i] + b[i]; return y; }
+function lin(W, b, x, row0, n) { const y = new Float32Array(n); for (let r = 0; r < n; r++) { let s = b[row0 + r]; const off = (row0 + r) * D; for (let i = 0; i < D; i++) s += W[off + i] * x[i]; y[r] = s; } return y; }
+function forward(m, tok, a, b) {
+  const t = [a, b, P], e = t.map((tk, i) => { const v = new Float32Array(D); for (let j = 0; j < D; j++) v[j] = tok[tk * D + j] + m.pos[i * D + j]; return v; });
+  const h = e.map(v => ln(v, m["ln_attn.weight"], m["ln_attn.bias"]));
+  const W = m["attn.in_proj_weight"], B = m["attn.in_proj_bias"];
+  const q = lin(W, B, h[2], 0, D), k = h.map(v => lin(W, B, v, D, D)), vv = h.map(v => lin(W, B, v, 2 * D, D));
+  const o = new Float32Array(D);
+  for (let hh = 0; hh < H; hh++) {
+    const sc = [0, 1, 2].map(i => { let s = 0; for (let j = 0; j < HD; j++) s += q[hh * HD + j] * k[i][hh * HD + j]; return s / Math.sqrt(HD); });
+    const mx = Math.max(...sc), ex = sc.map(s => Math.exp(s - mx)), z = ex[0] + ex[1] + ex[2];
+    for (let j = 0; j < HD; j++) o[hh * HD + j] = (ex[0] * vv[0][hh * HD + j] + ex[1] * vv[1][hh * HD + j] + ex[2] * vv[2][hh * HD + j]) / z;
+  }
+  const at = lin(m["attn.out_proj.weight"], m["attn.out_proj.bias"], o, 0, D), r = new Float32Array(D);
+  for (let j = 0; j < D; j++) r[j] = e[2][j] + at[j];
+  return lin(m["unembed.weight"], m["unembed.bias"], ln(r, m["ln_out.weight"], m["ln_out.bias"]), 0, P);
+}
+/* embedding with some frequencies removed: W - sum_k B_k^T (B_k W) on rows 0..96 */
+function ablatedTok(m, ks) {
+  const tok = Float32Array.from(m["tok.weight"]);
+  for (const k of ks) for (const row of [2 * k - 1, 2 * k]) {
+    const bv = BASIS.subarray(row * P, row * P + P), c = new Float32Array(D);
+    for (let x = 0; x < P; x++) for (let j = 0; j < D; j++) c[j] += bv[x] * tok[x * D + j];
+    for (let x = 0; x < P; x++) for (let j = 0; j < D; j++) tok[x * D + j] -= bv[x] * c[j];
+  }
+  return tok;
+}
+// self-check against PyTorch logits exported with the weights
+{
+  const rec = WM.models[3000], m = MODELS[3000];
+  const err = Math.max(...rec.test.map(t => { const l = forward(m, m["tok.weight"], t.a, t.b); return Math.max(...t.logits.map((v, i) => Math.abs(v - l[i]))); }));
+  if (err > 1e-2) console.warn("JS forward differs from PyTorch by", err);
+  window.__forwardErr = err;
+}
+
+/* ---------- chapter 1: clocks ---------- */
+const S = { a: 58, b: 71, off: new Set(), ci: 0, tok: null, accAll: null };
+const FINAL = MODELS[3000];
+const ABL = [{ id: "1", ks: [1], l: "k = 1" }, { id: "9", ks: [9], l: "k = 9" }, { id: "37", ks: [37], l: "k = 37" }, { id: "s", ks: [2, 23], l: "small ones (2, 23)" }];
+$("abl").innerHTML = ABL.map(x => `<button data-k="${x.id}" aria-pressed="false">${x.l}</button>`).join("");
+$("dials").innerHTML = CLOCKS.map((k, j) => `<div class="dial"><canvas id="dial${j}"></canvas><b>clock k = ${k}</b><small>${k === 1 ? "one step per number" : k + " steps per number"}</small></div>`).join("");
+$("rings").innerHTML = CLOCKS.map((k, j) => `<div class="dial"><canvas id="ring${j}"></canvas><b>clock k = ${k}</b><small id="ringFit${j}"></small></div>`).join("");
+
+// final-model ring positions, rotated so number 0 is at the top and turning clockwise
+function ringPts(ci, j) {
+  const base = (ci * CLOCKS.length + j) * P * 2, pts = [];
+  for (let x = 0; x < P; x++) pts.push([clockXY[base + 2 * x] / 127, clockXY[base + 2 * x + 1] / 127]);
+  return pts;
+}
+const FIN = CLOCKS.map((k, j) => {
+  const pts = ringPts(NCK - 1, j), a0 = Math.atan2(pts[0][1], pts[0][0]);
+  const w = 2 * Math.PI * k / P, a1 = Math.atan2(pts[1][1], pts[1][0]);
+  let d = a1 - a0; d = Math.atan2(Math.sin(d), Math.cos(d));
+  const sgn = Math.sign(d) === Math.sign(Math.sin(w)) || Math.abs(Math.sin(w)) < 1e-6 ? 1 : -1;  // orientation
+  return { a0, sgn };
+});
+const place = (pt, j) => { const r = Math.hypot(pt[0], pt[1]), ang = FIN[j].sgn * (Math.atan2(pt[1], pt[0]) - FIN[j].a0); return [r * Math.sin(ang), -r * Math.cos(ang)]; };
+
+function drawDial(cv, j, pts, hands) {
+  const sz = Math.min(cv.clientWidth || 200, 300), [c] = fit(cv, sz), R = sz / 2 - 16, cx = (cv.clientWidth) / 2, cy = sz / 2;
+  c.clearRect(0, 0, cv.clientWidth, sz);
+  c.strokeStyle = C.line; c.lineWidth = 1; c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.stroke();
+  const mx = Math.max(...pts.map(p => Math.hypot(p[0], p[1]))) || 1;
+  const xy = pts.map(p => { const q = place(p, j); return [cx + q[0] / mx * R, cy + q[1] / mx * R]; });
+  const k = CLOCKS[j];
+  xy.forEach(([x, y], n) => { c.fillStyle = `hsl(${(360 * k * n / P) % 360} 70% 55%)`; c.beginPath(); c.arc(x, y, 3, 0, 2 * Math.PI); c.fill(); });
+  c.font = "13px Literata, Georgia, serif"; c.textAlign = "center"; c.textBaseline = "middle";
+  for (const h of hands || []) {
+    const [x, y] = xy[h.n]; c.strokeStyle = h.c; c.lineWidth = h.w; c.beginPath(); c.moveTo(cx, cy); c.lineTo(x, y); c.stroke();
+    c.fillStyle = h.c; c.beginPath(); c.arc(x, y, 5, 0, 2 * Math.PI); c.fill();
+    const lx = cx + (x - cx) * 1.13, ly = cy + (y - cy) * 1.13; c.fillText(String(h.n), lx, ly);
+  }
+  c.fillStyle = C.ink; c.beginPath(); c.arc(cx, cy, 3, 0, 2 * Math.PI); c.fill();
+}
+
+function runModel() {
+  const offK = [...S.off].flatMap(id => ABL.find(x => x.id === id).ks);
+  S.tok = offK.length ? ablatedTok(FINAL, offK) : FINAL["tok.weight"];
+  S.offK = offK; S.accAll = null;
+}
+function accAll() {          // all 9,409 sums through the live model (a few hundred ms), computed lazily
+  let ok = 0;
+  for (let a = 0; a < P; a++) for (let b = 0; b < P; b++) { const l = forward(FINAL, S.tok, a, b); let bi = 0; for (let i = 1; i < P; i++) if (l[i] > l[bi]) bi = i; ok += bi === (a + b) % P; }
+  return ok / (P * P);
+}
+function drawLogits(l, ans) {
+  const svg = $("logitSvg"), w = svg.clientWidth, h = 150; if (!w) return;
+  const mn = Math.min(...l), mx = Math.max(...l), bw = w / P;
+  svg.innerHTML = Array.from(l, (v, i) => { const y = h - 18 - (v - mn) / (mx - mn || 1) * (h - 30); return `<rect x="${(i * bw).toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${(h - 18 - y).toFixed(1)}" fill="${i === ans ? "var(--red)" : "var(--blue)"}" fill-opacity="${i === ans ? 1 : .55}"/>`; }).join("")
+    + `<text x="0" y="${h - 2}" font-size="13" fill="var(--soft)">0</text><text x="${w}" y="${h - 2}" font-size="13" fill="var(--soft)" text-anchor="end">96</text><text x="${w / 2}" y="${h - 2}" font-size="13" fill="var(--soft)" text-anchor="middle">possible answer</text>`;
+}
+function ch1() {
+  const a = S.a, b = S.b, s = (a + b) % P, l = forward(FINAL, S.tok, a, b);
+  let bi = 0; for (let i = 1; i < P; i++) if (l[i] > l[bi]) bi = i;
+  const mx = l[bi], z = l.reduce((t, v) => t + Math.exp(v - mx), 0);
+  $("qAns").textContent = s;
+  $("mAns").textContent = bi; $("mAns").className = "big " + (bi === s ? "ok" : "bad");
+  $("mConf").textContent = pct(1 / z, 0);
+  const idx = a * P + b;
+  $("qNote").textContent = `${a} + ${b} = ${a + b}${a + b >= P ? `, which wraps past 97 to ${s}` : ""}. This sum was ${isTrain[idx] ? "in the training set" : "never shown to the model during training"}.`;
+  CLOCKS.forEach((k, j) => drawDial($("dial" + j), j, ringPts(NCK - 1, j), [{ n: a, c: C.blue, w: 2 }, { n: b, c: C.blue, w: 2 }, { n: bi, c: C.red, w: 3.5 }]));
+  drawLogits(l, bi);
+  $("mAll").textContent = S.accAll == null ? "…" : pct(S.accAll);
+  $("sAskL").textContent = `${a} + ${b} at this epoch`;
+}
+let accTimer = 0;
+function refreshAcc() { clearTimeout(accTimer); $("mAll").textContent = "…"; accTimer = setTimeout(() => { S.accAll = accAll(); $("mAll").textContent = pct(S.accAll); }, 60); }
+const clampN = v => Math.max(0, Math.min(96, Math.round(+v || 0)));
+for (const id of ["qa", "qb"]) $(id).addEventListener("input", () => { S.a = clampN($("qa").value); S.b = clampN($("qb").value); ch1(); ch2(); });
+$("abl").addEventListener("click", e => { const bt = e.target.closest("button"); if (!bt) return; const k = bt.dataset.k; S.off.has(k) ? S.off.delete(k) : S.off.add(k); bt.setAttribute("aria-pressed", S.off.has(k)); runModel(); ch1(); refreshAcc(); });
+
+/* ---------- small svg line chart ---------- */
+function chart(svg, { series, xMax, log, marker, shade, yLab = true, xLabel = "" }) {
+  const w = svg.clientWidth, h = +svg.getAttribute("height"), L = 44, R = 10, T = 8, B = 30; if (!w) return;
+  const lx = v => log ? Math.log10(Math.max(1, v)) : v, X = v => L + (w - L - R) * lx(v) / lx(xMax), Y = v => T + (h - T - B) * (1 - v);
+  let g = "";
+  if (shade) for (const [x0, x1, c] of shade) g += `<rect x="${X(Math.max(x0, 1))}" y="${T}" width="${Math.max(0, X(x1) - X(Math.max(x0, 1)))}" height="${h - T - B}" fill="var(${c})"/>`;
+  for (const v of [0, .5, 1]) g += `<line x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>` + (yLab ? `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="var(--soft)">${v * 100}%</text>` : "");
+  const ticks = log ? [1, 10, 100, 1e3, 1e4, 1e5].filter(t => t <= xMax) : [0, xMax / 2, xMax];
+  for (const t of ticks) g += `<text x="${X(t)}" y="${h - 12}" text-anchor="middle" font-size="13" fill="var(--soft)">${t >= 1000 ? (t / 1000) + "k" : t}</text>`;
+  g += `<text x="${w - R}" y="${h}" text-anchor="end" font-size="13" fill="var(--soft)">${xLabel}</text>`;
+  for (const s of series) g += `<path d="${s.pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("")}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2.2}" ${s.dash ? 'stroke-dasharray="5 4"' : ""} ${s.faint ? 'stroke-opacity=".5"' : ""}/>`;
+  if (marker != null) g += `<line x1="${X(marker)}" x2="${X(marker)}" y1="${T}" y2="${h - B}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  svg.innerHTML = g;
+}
+
+/* ---------- chapter 2: grokking ---------- */
+const EMAX = EPOCHS[NCK - 1];
+const SHADE = [[0, G.phases.g0, "--mem"], [G.phases.g0, G.phases.g1, "--grk"], [G.phases.g1, EMAX, "--cln"]];
+const curvePts = arr => arr.map((v, i) => [i + 1, v]).filter((_, i) => i % 5 === 0 || i === arr.length - 1);
+const TRP = curvePts(G.hist.tr), VAP = curvePts(G.hist.va);
+function ch2() {
+  const ci = S.ci, e = EPOCHS[ci], rec = CK[ci];
+  $("epLab").textContent = "epoch " + e;
+  const ph = phaseOf(e); $("phase").textContent = PHN[ph]; $("phase").className = "phase ph" + ph;
+  chart($("curve"), { series: [{ pts: TRP, color: "var(--blue)" }, { pts: VAP, color: "var(--red)" }], xMax: EMAX, marker: e, shade: SHADE, xLabel: "epoch" });
+  $("sTr").textContent = pct(rec.tr); $("sVa").textContent = pct(rec.va);
+  const idx = S.a * P + S.b, p = preds[ci * P * P + idx], ok = p === (S.a + S.b) % P;
+  $("sAsk").textContent = p + (ok ? " ✓" : " ✗"); $("sAsk").className = "big " + (ok ? "ok" : "bad");
+  const cv = $("pairGrid"), sz = Math.min(cv.clientWidth || 300, 520), [c] = fit(cv, sz), s = sz / P;
+  c.clearRect(0, 0, cv.clientWidth, sz);
+  const base = ci * P * P;
+  for (let a = 0; a < P; a++) for (let b = 0; b < P; b++) {
+    const i = a * P + b, right = preds[base + i] === (a + b) % P;
+    c.fillStyle = right ? (isTrain[i] ? C.blue : C.red) : C.off; c.fillRect(a * s, b * s, Math.ceil(s), Math.ceil(s));
+  }
+  c.strokeStyle = C.ink; c.lineWidth = 2; c.strokeRect(S.a * s - 2, S.b * s - 2, s + 4, s + 4);
+  ch3();
+}
+function setCi(ci) { S.ci = ci; $("ep").value = ci; $("ep2").value = ci; ch2(); ch4marker(); }
+for (const id of ["ep", "ep2"]) $(id).addEventListener("input", e => setCi(+e.target.value));
+let playing = 0;
+$("play").addEventListener("click", () => {
+  if (playing) { clearInterval(playing); playing = 0; $("play").textContent = "Play training"; return; }
+  if (S.ci >= NCK - 1) setCi(0);
+  $("play").textContent = "Pause";
+  playing = setInterval(() => { if (S.ci >= NCK - 1) { clearInterval(playing); playing = 0; $("play").textContent = "Play training"; return; } setCi(S.ci + 1); }, 160);
+});
+
+/* ---------- chapter 3: rings, spectrum, ablation ---------- */
+function ch3() {
+  const ci = S.ci, rec = CK[ci];
+  CLOCKS.forEach((k, j) => {
+    drawDial($("ring" + j), j, ringPts(ci, j), [{ n: 0, c: C.red, w: 2 }]);
+    $("ringFit" + j).textContent = `how well the points sit on a ring: ${pct(CL.fit[ci][j], 0)}`;
+  });
+  const mx = Math.max(...rec.spec, 0.05);
+  $("spec").innerHTML = rec.spec.map((v, i) => `<i class="${G.key.includes(i + 1) ? "k" : ""}" style="height:${(v / mx * 100).toFixed(1)}%" title="k=${i + 1}: ${pct(v)}"></i>`).join("");
+  $("ablBars").innerHTML = [["unchanged model", rec.tr * .4 + rec.va * .6, ""], ["only the 5 clock frequencies", rec.keyOnly, ""], ["5 clock frequencies removed", rec.keyRemoved, "r"]]
+    .map(([l, v, cl]) => `<div class="h"><span>${l}</span><div class="bar ${cl}"><i style="width:${(v * 100).toFixed(1)}%"></i></div><b>${pct(v, 0)}</b></div>`).join("")
+    + `<div class="h"><span>share of embedding in the clocks</span><div class="bar s"><i style="width:${(rec.keyShare * 100).toFixed(1)}%"></i></div><b>${pct(rec.keyShare, 0)}</b></div>`;
+}
+
+/* ---------- chapter 4: probes + SAE ---------- */
+const PCOL = ["var(--blue)", "#8a6d00", "var(--red)", "#7a7f8c", "#2a8c5a"];
+function ch4marker() {
+  const ep = CK.map(r => r.e);
+  const series = G.key.map((k, i) => ({ pts: CK.map(r => [r.e, r.r2sum[i]]), color: PCOL[i] }))
+    .concat([{ pts: CK.map(r => [r.e, r.r2ctl]), color: "var(--soft)", dash: true }, { pts: CK.map(r => [r.e, r.sumProbe]), color: "var(--ink)", w: 3 }]);
+  chart($("probeSvg"), { series, xMax: EMAX, marker: EPOCHS[S.ci], shade: SHADE, xLabel: "epoch" });
+}
+$("probeLeg").innerHTML = G.key.map((k, i) => `<span><i style="background:${PCOL[i]}"></i>answer clock k = ${k}</span>`).join("")
+  + `<span><i style="background:var(--soft)"></i>unused frequencies</span><span><i style="background:var(--ink)"></i>probe reading the answer itself</span>`;
+{
+  const SA = CK.filter(r => r.sae), pick = [200, 600, 700, 800, 950, 1000, 3000].map(e => SA.find(r => r.e === e)).filter(Boolean);
+  $("saeBars").innerHTML = `<div class="h soft"><span>epoch</span><span>features reading one clock</span><span></span></div>`
+    + pick.map(r => `<div class="h"><span>${r.e} <span class="phase ph${phaseOf(r.e)}" style="font-size:13px">${PHN[phaseOf(r.e)]}</span></span><div class="bar r"><i style="width:${(r.sae.pure * 100).toFixed(1)}%"></i></div><b>${pct(r.sae.pure, 0)}</b></div>`).join("");
+  const kc = SA[SA.length - 1].sae.kCounts, mx = Math.max(...Object.values(kc));
+  $("saeK").innerHTML = Object.entries(kc).map(([k, n]) => `<div class="h"><span>clock k = ${k}</span><div class="bar r"><i style="width:${(n / mx * 100).toFixed(1)}%"></i></div><b>${n}</b></div>`).join("");
+}
+
+/* ---------- chapter 5: calculator digits ---------- */
+const CS = { layer: "h2", col: "units" };
+const btns = (id, opts, key) => { $(id).innerHTML = opts.map(o => `<button data-v="${o}" aria-pressed="${CS[key] === o}">${o}</button>`).join(""); $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; CS[key] = b.dataset.v; $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === CS[key])); ch5(); }); };
+btns("cLayer", ["h1", "h2"], "layer"); btns("cCol", ["units", "tens", "hundreds"], "col");
+function ch5() {
+  const cc = G.calc, p = cc.pca[`${CS.layer}_${CS.col}`], svg = $("pcaSvg"), w = svg.clientWidth, h = 320; if (!w) return;
+  const R = Math.min(w, h) / 2 - 26, cx = w / 2, cy = h / 2, xy = p.xy.map(([x, y]) => [cx + x * R, cy + y * R]);
+  const ring = xy.concat([xy[0]]).map((q, i) => `${i ? "L" : "M"}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join("");
+  svg.innerHTML = `<path d="${ring}" fill="none" stroke="var(--line)" stroke-width="2"/>` + xy.map(([x, y], d) => `<circle cx="${x}" cy="${y}" r="15" fill="${d % 2 ? "var(--red)" : "var(--blue)"}"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${d}</text>`).join("");
+  const notes = { h1_units: "Layer 1: the digits run round a rough loop, 0 → 4 down one side and 5 → 9 back up the other.", h2_units: "Layer 2: even digits (blue) on one side, odd digits (red) on the other. That is parity, the k = 5 bar." };
+  $("pcaNote").textContent = (notes[`${CS.layer}_${CS.col}`] || "The grey line joins the digits in order 0 → 9 → 0. A clock would make it a clean circle.") + ` The two plotted directions hold ${pct(p.var2, 0)} of the differences between digits.`;
+  const sp = cc.spectra[CS.layer][CS.col], oh = cc.ref.onehot, rp = cc.ref.ramp;
+  $("cSpec").innerHTML = sp.map((v, i) => `<div><i style="height:${v * 140}%;background:var(--red)"></i><i style="height:${oh[i] * 140}%;background:var(--soft);opacity:.6"></i><i style="height:${rp[i] * 140}%;background:var(--blue);opacity:.6"></i></div>`).join("");
+}
+
+/* ---------- chapter 6: multiplication ---------- */
+const MR = [["wd0.1", "var(--blue)"], ["wd0.3", "var(--red)"], ["wd1", "#8a6d00"]];
+let mulSel = "wd0.3";
+function ch6() {
+  const series = [];
+  for (const [t, c] of MR) { const r = G.mul[t]; series.push({ pts: r.step.map((s, i) => [s, r.seen[i]]), color: c, dash: true, faint: true }, { pts: r.step.map((s, i) => [s, r.unseen[i]]), color: c, w: 2.8 }); }
+  series.push({ pts: [[1, .47], [2e5, .47]], color: "var(--ink)", dash: true, w: 1 });
+  chart($("mulSvg"), { series, xMax: 2e5, log: true, xLabel: "training steps (log scale)" });
+  const r = G.mul[mulSel], names = ["thousands", "hundreds", "tens", "units"];
+  $("mulDig").innerHTML = r.digits.map((v, i) => `<div><b class="${v > .95 ? "ok" : "bad"}">${pct(v, 0)}</b><small>${names[i]} digit</small></div>`).join("");
+}
+$("mulLeg").innerHTML = MR.map(([t, c]) => `<span><i style="background:${c}"></i>weight decay ${G.mul[t].wd}: unseen ${pct(G.mul[t].final, 1)} (dashed: seen)</span>`).join("") + `<span><i style="background:var(--ink)"></i>earlier calculator, ~47%</span>`;
+$("mulRun").innerHTML = MR.map(([t]) => `<button data-t="${t}" aria-pressed="${t === mulSel}">weight decay ${G.mul[t].wd}</button>`).join("");
+$("mulRun").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mulSel = b.dataset.t; $("mulRun").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.t === mulSel)); ch6(); });
+
+/* ---------- boot ---------- */
+runModel();
+S.ci = ckIndex(800) >= 0 ? ckIndex(800) : 0;
+$("ep").value = S.ci; $("ep2").value = S.ci;
+const all = () => { readColors(); ch1(); ch2(); ch4marker(); ch5(); ch6(); };
+all(); refreshAcc();
+const ro = new ResizeObserver(() => { clearTimeout(ro.t); ro.t = setTimeout(all, 80); });
+ro.observe(document.body);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", all);
+new MutationObserver(all).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
+</script>
+</body>
+</html>

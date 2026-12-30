@@ -1,0 +1,326 @@
+{
+ "qwen": {
+  "sums_right": 0.406,
+  "interval": [
+   0.376,
+   0.437
+  ],
+  "+": 0.448,
+  "-": 0.322,
+  "*": 0.452,
+  "+ and - up to 3 digits": 0.433,
+  "+ and - with 4 digits": 0.327,
+  "near_same": 250,
+  "chat_same": 619,
+  "chat_only_a_number": 0,
+  "chat_surprise": 0.48973195764249383,
+  "worst_sentences": [
+   [
+    0.06,
+    "{n} printed # flyers and handed out #. How many flyers are left over?"
+   ],
+   [
+    0.09,
+    "A bakery made # buns and sold # by noon. How many are unsold?"
+   ],
+   [
+    0.09,
+    "The phone costs # and I get # off. What do I pay?"
+   ],
+   [
+    0.13,
+    "The museum had # visitors in March and # in April. How many came in the two months?"
+   ],
+   [
+    0.17,
+    "A bus has # seats. How many seats do # buses have?"
+   ],
+   [
+    0.18,
+    "{n} writes # lines a day for # days. How many lines are written?"
+   ]
+  ],
+  "off_by": {
+   "wrong": 594,
+   "just_a_number": 295,
+   "at most 2 digits wrong": 106
+  }
+ },
+ "transplant": {
+  "sums_right": 0.996,
+  "interval": [
+   0.99,
+   0.998
+  ],
+  "+": 1.0,
+  "-": 0.988,
+  "*": 1.0,
+  "+ and - up to 3 digits": 0.997,
+  "+ and - with 4 digits": 0.99,
+  "near_same": 249,
+  "chat_same": 619,
+  "chat_only_a_number": 0,
+  "worst_sentences": [
+   [
+    0.92,
+    "The phone costs # and I get # off. What do I pay?"
+   ],
+   [
+    1.0,
+    "A bakery made # buns and sold # by noon. How many are unsold?"
+   ],
+   [
+    1.0,
+    "A bus has # seats. How many seats do # buses have?"
+   ],
+   [
+    1.0,
+    "How much is left if # goes down by #?"
+   ],
+   [
+    1.0,
+    "I need the total for # and #."
+   ],
+   [
+    1.0,
+    "Run the numbers for me: # minus #."
+   ]
+  ],
+  "off_by": {
+   "wrong": 4,
+   "just_a_number": 4,
+   "at most 2 digits wrong": 0
+  }
+ },
+ "old_gate": {
+  "sums_right": 0.945,
+  "interval": [
+   0.929,
+   0.958
+  ],
+  "+": 0.869,
+  "-": 0.968,
+  "*": 1.0,
+  "+ and - up to 3 digits": 0.935,
+  "+ and - with 4 digits": 0.901,
+  "near_same": 250,
+  "chat_same": 619,
+  "chat_only_a_number": 0,
+  "worst_sentences": [
+   [
+    0.58,
+    "I need the total for # and #."
+   ],
+   [
+    0.67,
+    "What is the sum if I put # on top of #?"
+   ],
+   [
+    0.83,
+    "Tell me # - #."
+   ],
+   [
+    1.0,
+    "A bakery made # buns and sold # by noon. How many are unsold?"
+   ],
+   [
+    1.0,
+    "A bus has # seats. How many seats do # buses have?"
+   ],
+   [
+    1.0,
+    "How much is left if # goes down by #?"
+   ]
+  ],
+  "off_by": {
+   "wrong": 55,
+   "just_a_number": 36,
+   "at most 2 digits wrong": 11
+  }
+ },
+ "untrained_0": {
+  "sums_right": 0.0,
+  "interval": [
+   0.0,
+   0.004
+  ],
+  "+": 0.0,
+  "-": 0.0,
+  "*": 0.0,
+  "+ and - up to 3 digits": 0.0,
+  "+ and - with 4 digits": 0.0,
+  "near_same": 249,
+  "chat_same": 619,
+  "chat_only_a_number": 0,
+  "worst_sentences": [
+   [
+    0.0,
+    "A bakery made # buns and sold # by noon. How many are unsold?"
+   ],
+   [
+    0.0,
+    "A bus has # seats. How many seats do # buses have?"
+   ],
+   [
+    0.0,
+    "How much is left if # goes down by #?"
+   ],
+   [
+    0.0,
+    "I need the total for # and #."
+   ],
+   [
+    0.0,
+    "Run the numbers for me: # minus #."
+   ],
+   [
+    0.0,
+    "Run the numbers for me: # plus #."
+   ]
+  ],
+  "off_by": {
+   "wrong": 1000,
+   "just_a_number": 1000,
+   "at most 2 digits wrong": 0
+  }
+ },
+ "untrained_1": {
+  "sums_right": 0.0,
+  "interval": [
+   0.0,
+   0.004
+  ],
+  "+": 0.0,
+  "-": 0.0,
+  "*": 0.0,
+  "+ and - up to 3 digits": 0.0,
+  "+ and - with 4 digits": 0.0,
+  "near_same": 249,
+  "chat_same": 619,
+  "chat_only_a_number": 0,
+  "worst_sentences": [
+   [
+    0.0,
+    "A bakery made # buns and sold # by noon. How many are unsold?"
+   ],
+   [
+    0.0,
+    "A bus has # seats. How many seats do # buses have?"
+   ],
+   [
+    0.0,
+    "How much is left if # goes down by #?"
+   ],
+   [
+    0.0,
+    "I need the total for # and #."
+   ],
+   [
+    0.0,
+    "Run the numbers for me: # minus #."
+   ],
+   [
+    0.0,
+    "Run the numbers for me: # plus #."
+   ]
+  ],
+  "off_by": {
+   "wrong": 1000,
+   "just_a_number": 1000,
+   "at most 2 digits wrong": 3
+  }
+ },
+ "untrained_2": {
+  "sums_right": 0.0,
+  "interval": [
+   0.0,
+   0.004
+  ],
+  "+": 0.0,
+  "-": 0.0,
+  "*": 0.0,
+  "+ and - up to 3 digits": 0.0,
+  "+ and - with 4 digits": 0.0,
+  "near_same": 249,
+  "chat_same": 619,
+  "chat_only_a_number": 0,
+  "worst_sentences": [
+   [
+    0.0,
+    "A bakery made # buns and sold # by noon. How many are unsold?"
+   ],
+   [
+    0.0,
+    "A bus has # seats. How many seats do # buses have?"
+   ],
+   [
+    0.0,
+    "How much is left if # goes down by #?"
+   ],
+   [
+    0.0,
+    "I need the total for # and #."
+   ],
+   [
+    0.0,
+    "Run the numbers for me: # minus #."
+   ],
+   [
+    0.0,
+    "Run the numbers for me: # plus #."
+   ]
+  ],
+  "off_by": {
+   "wrong": 1000,
+   "just_a_number": 1000,
+   "at most 2 digits wrong": 0
+  }
+ },
+ "finetuned": {
+  "sums_right": 0.88,
+  "interval": [
+   0.858,
+   0.899
+  ],
+  "+": 0.955,
+  "-": 0.865,
+  "*": 0.816,
+  "+ and - up to 3 digits": 0.935,
+  "+ and - with 4 digits": 0.881,
+  "near_same": 45,
+  "chat_same": 198,
+  "chat_only_a_number": 20,
+  "chat_surprise": 0.5275053025081131,
+  "worst_sentences": [
+   [
+    0.43,
+    "The phone costs # and I get # off. What do I pay?"
+   ],
+   [
+    0.7,
+    "A bus has # seats. How many seats do # buses have?"
+   ],
+   [
+    0.8,
+    "{n} writes # lines a day for # days. How many lines are written?"
+   ],
+   [
+    0.82,
+    "What number do I get when I multiply # with #?"
+   ],
+   [
+    0.83,
+    "Run the numbers for me: # times #."
+   ],
+   [
+    0.87,
+    "Tell me # * #."
+   ]
+  ],
+  "off_by": {
+   "wrong": 120,
+   "just_a_number": 120,
+   "at most 2 digits wrong": 82
+  }
+ }
+}

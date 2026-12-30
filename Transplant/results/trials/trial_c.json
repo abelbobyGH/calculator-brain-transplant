@@ -1,0 +1,21 @@
+{
+ "args": {
+  "minutes": 2.0,
+  "rank": 8,
+  "targets": "qv",
+  "lr": 0.001,
+  "bs": 36,
+  "checks": 1,
+  "out": "trial_c"
+ },
+ "trainable": 540672,
+ "history": [
+  {
+   "minutes": 2.0,
+   "steps": 219,
+   "sums_seen": 5256,
+   "validation": 0.7333333333333333
+  }
+ ],
+ "peak_gpu_mb": 3050
+}

@@ -1,0 +1,57 @@
+{
+  "checkpoint": "Calculator_v2\\checkpoints\\calculator.pth",
+  "hidden": [
+    512,
+    512
+  ],
+  "ops": {
+    "+": {
+      "test_exact": 1.0,
+      "all_exact": 0.999996,
+      "seen_exact": 1.0,
+      "unseen_exact": 0.9999942857142857,
+      "n_all": 1000000,
+      "n_seen": 300000,
+      "n_wrong": 4,
+      "position_accuracy": {
+        "sign": 1.0,
+        "thousands": 1.0,
+        "hundreds": 0.999996,
+        "tens": 1.0,
+        "units": 1.0
+      }
+    },
+    "-": {
+      "test_exact": 0.99998,
+      "all_exact": 0.999984,
+      "seen_exact": 1.0,
+      "unseen_exact": 0.9999771428571429,
+      "n_all": 1000000,
+      "n_seen": 300000,
+      "n_wrong": 16,
+      "position_accuracy": {
+        "sign": 1.0,
+        "thousands": 1.0,
+        "hundreds": 0.999986,
+        "tens": 0.999999,
+        "units": 0.999999
+      }
+    },
+    "*": {
+      "test_exact": 1.0,
+      "all_exact": 1.0,
+      "seen_exact": 1.0,
+      "unseen_exact": NaN,
+      "n_all": 10000,
+      "n_seen": 10000,
+      "n_wrong": 0,
+      "position_accuracy": {
+        "sign": 1.0,
+        "thousands": 1.0,
+        "hundreds": 1.0,
+        "tens": 1.0,
+        "units": 1.0
+      }
+    }
+  }
+}

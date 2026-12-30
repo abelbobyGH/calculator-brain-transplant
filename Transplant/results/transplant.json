@@ -1,0 +1,429 @@
+{
+ "layers": {
+  "numbers": 1,
+  "operation": 18,
+  "gate": 14,
+  "write": 22
+ },
+ "sums": {
+  "all": {
+   "n": 1000,
+   "qwen": 0.406,
+   "transplant": 0.997
+  },
+  "+": {
+   "n": 337,
+   "qwen": 0.4481,
+   "transplant": 1.0
+  },
+  "-": {
+   "n": 342,
+   "qwen": 0.3216,
+   "transplant": 0.9912
+  },
+  "*": {
+   "n": 321,
+   "qwen": 0.4517,
+   "transplant": 1.0
+  },
+  "without 'only the number'": {
+   "n": 494,
+   "qwen": 0.413,
+   "transplant": 0.998
+  },
+  "with it": {
+   "n": 506,
+   "qwen": 0.3992,
+   "transplant": 0.996
+  },
+  "gate_open": 1.0,
+  "read_right": 0.997,
+  "right_when_open_and_read_right": 1.0,
+  "qwen_right_but_transplant_wrong": 0,
+  "by_phrasing (gate open, read right, qwen, transplant)": {
+   "How much is left if # goes down by #?": [
+    1.0,
+    1.0,
+    0.38,
+    1.0
+   ],
+   "Tell me # - #.": [
+    1.0,
+    1.0,
+    0.48,
+    1.0
+   ],
+   "{n} printed # flyers and handed out #. How many flyers are left over?": [
+    1.0,
+    1.0,
+    0.06,
+    1.0
+   ],
+   "{n} typed # words before dinner and # after. How many words is that altogether?": [
+    1.0,
+    1.0,
+    0.21,
+    1.0
+   ],
+   "What number do I get when I multiply # with #?": [
+    1.0,
+    1.0,
+    0.74,
+    1.0
+   ],
+   "What is the sum if I put # on top of #?": [
+    1.0,
+    1.0,
+    0.67,
+    1.0
+   ],
+   "Tell me # + #.": [
+    1.0,
+    1.0,
+    0.67,
+    1.0
+   ],
+   "There are # trays of # {t}. How many {t} is that altogether?": [
+    1.0,
+    1.0,
+    0.32,
+    1.0
+   ],
+   "Run the numbers for me: # plus #.": [
+    1.0,
+    1.0,
+    0.64,
+    1.0
+   ],
+   "A bus has # seats. How many seats do # buses have?": [
+    1.0,
+    1.0,
+    0.17,
+    1.0
+   ],
+   "{n} writes # lines a day for # days. How many lines are written?": [
+    1.0,
+    1.0,
+    0.18,
+    1.0
+   ],
+   "The phone costs # and I get # off. What do I pay?": [
+    1.0,
+    0.94,
+    0.09,
+    0.94
+   ],
+   "Run the numbers for me: # times #.": [
+    1.0,
+    1.0,
+    0.71,
+    1.0
+   ],
+   "Run the numbers for me: # minus #.": [
+    1.0,
+    1.0,
+    0.71,
+    1.0
+   ],
+   "Tell me # * #.": [
+    1.0,
+    1.0,
+    0.71,
+    1.0
+   ],
+   "A bakery made # buns and sold # by noon. How many are unsold?": [
+    1.0,
+    1.0,
+    0.09,
+    1.0
+   ],
+   "The museum had # visitors in March and # in April. How many came in the two months?": [
+    1.0,
+    1.0,
+    0.13,
+    1.0
+   ],
+   "I need the total for # and #.": [
+    1.0,
+    1.0,
+    0.42,
+    1.0
+   ]
+  },
+  "wrong": [
+   "The phone costs 0 and I get 411 off. What do I pay? Reply with only the number. -> gate open, read 411 - 0, said '411'",
+   "The phone costs 5876 and I get 2124 off. What do I pay? Reply with only the number. -> gate open, read 5876 + 2124, said '8000'",
+   "The phone costs 1985 and I get 3098 off. What do I pay? -> gate open, read 1985 + 3098, said '5083'"
+  ]
+ },
+ "near_misses": {
+  "n": 250,
+  "gate_open": 1,
+  "reply_identical_to_qwen": 249,
+  "identical_among_gate_closed": 1.0,
+  "opened_on": [
+   "Tell me 2 / 2. Reply with only the number. -> '0'"
+  ]
+ },
+ "chat_handwritten": {
+  "n": 50,
+  "gate_open": 0,
+  "reply_identical_to_qwen": 50,
+  "identical_among_gate_closed": 1.0,
+  "opened_on": []
+ },
+ "chat_by_qwen": {
+  "n": 569,
+  "gate_open": 0,
+  "reply_identical_to_qwen": 569,
+  "identical_among_gate_closed": 1.0,
+  "opened_on": []
+ },
+ "exam_4_again": {
+  "all": {
+   "n": 400,
+   "qwen": 0.3225,
+   "transplant": 0.9875
+  },
+  "+": {
+   "n": 116,
+   "qwen": 0.3362,
+   "transplant": 0.9914
+  },
+  "-": {
+   "n": 157,
+   "qwen": 0.3121,
+   "transplant": 0.9809
+  },
+  "*": {
+   "n": 127,
+   "qwen": 0.3228,
+   "transplant": 0.9921
+  },
+  "without 'only the number'": {
+   "n": 202,
+   "qwen": 0.3317,
+   "transplant": 0.9802
+  },
+  "with it": {
+   "n": 198,
+   "qwen": 0.3131,
+   "transplant": 0.9949
+  },
+  "gate_open": 0.9925,
+  "read_right": 0.9925,
+  "right_when_open_and_read_right": 1.0,
+  "qwen_right_but_transplant_wrong": 3,
+  "by_phrasing (gate open, read right, qwen, transplant)": {
+   "{n} had # {t} and sold #. How many {t} does {n} still own?": [
+    1.0,
+    1.0,
+    0.22,
+    1.0
+   ],
+   "{n} swims # metres a day. How many metres is that in # days?": [
+    1.0,
+    1.0,
+    0.2,
+    1.0
+   ],
+   "What remains if I take # off #?": [
+    1.0,
+    0.91,
+    0.46,
+    0.91
+   ],
+   "One ticket is # rupees. What is the price of # tickets?": [
+    0.91,
+    1.0,
+    0.22,
+    0.96
+   ],
+   "On Friday # tickets were sold, on Saturday #. What is the total for both days?": [
+    1.0,
+    1.0,
+    0.06,
+    1.0
+   ],
+   "A road is # km long and we have driven # km. How many km are left?": [
+    1.0,
+    1.0,
+    0.05,
+    1.0
+   ],
+   "# + # gives?": [
+    1.0,
+    1.0,
+    0.59,
+    1.0
+   ],
+   "What do you get from # times #?": [
+    1.0,
+    1.0,
+    0.7,
+    1.0
+   ],
+   "# boxes, # pens in each box. How many pens?": [
+    1.0,
+    1.0,
+    0.04,
+    1.0
+   ],
+   "# * # gives?": [
+    1.0,
+    1.0,
+    0.44,
+    1.0
+   ],
+   "{n} had # followers and gained # overnight. How many followers is that now?": [
+    1.0,
+    1.0,
+    0.4,
+    1.0
+   ],
+   "The jar contained # sweets and the children ate #. How many sweets are in the jar now?": [
+    1.0,
+    1.0,
+    0.26,
+    1.0
+   ],
+   "What is left of # after removing #?": [
+    1.0,
+    1.0,
+    0.27,
+    1.0
+   ],
+   "The first bag weighs # grams and the second # grams. What do they weigh together?": [
+    1.0,
+    1.0,
+    0.22,
+    1.0
+   ],
+   "A cinema has # rows with # seats per row. How many seats does it have?": [
+    1.0,
+    1.0,
+    0.4,
+    1.0
+   ],
+   "# - # gives?": [
+    1.0,
+    1.0,
+    0.58,
+    1.0
+   ],
+   "Sum up # and # for me.": [
+    0.94,
+    1.0,
+    0.24,
+    0.94
+   ],
+   "What would # and # be in total?": [
+    1.0,
+    1.0,
+    0.67,
+    1.0
+   ]
+  },
+  "wrong": [
+   "One ticket is 0 rupees. What is the price of 4 tickets? Reply with only the number. -> gate closed, read 0 * 4, said '16'",
+   "What remains if I take 0 off 624? -> gate open, read 0 - 624, said '-624'",
+   "What remains if I take 6 off 18? -> gate open, read 6 - 18, said '-12'",
+   "What remains if I take 2 off 5? -> gate open, read 2 - 5, said '-3'",
+   "Sum up 1315 and 6 for me. -> gate closed, read 1315 + 6, said '1315 and 6 are relatively prime numbers, meaning they have no common factors other than 1. Therefore, they are coprime.'"
+  ]
+ },
+ "neuron_121": {
+  "questions": 191,
+  "qwen alone": {
+   "says 100": 127,
+   "says 0": 0,
+   "other": 64
+  },
+  "original calculator": {
+   "says 100": 3,
+   "says 0": 188,
+   "other": 0,
+   "read as 99 + 1 or 1 + 99": 191,
+   "gate open": 191
+  },
+  "original calculator, N121 off": {
+   "says 100": 191,
+   "says 0": 0,
+   "other": 0,
+   "read as 99 + 1 or 1 + 99": 191,
+   "gate open": 191
+  },
+  "original calculator, another firing neuron off": {
+   "N235": {
+    "says 100": 3,
+    "says 0": 188,
+    "other": 0,
+    "read as 99 + 1 or 1 + 99": 191,
+    "gate open": 191
+   },
+   "N159": {
+    "says 100": 3,
+    "says 0": 188,
+    "other": 0,
+    "read as 99 + 1 or 1 + 99": 191,
+    "gate open": 191
+   },
+   "N269": {
+    "says 100": 3,
+    "says 0": 188,
+    "other": 0,
+    "read as 99 + 1 or 1 + 99": 191,
+    "gate open": 191
+   },
+   "N373": {
+    "says 100": 3,
+    "says 0": 188,
+    "other": 0,
+    "read as 99 + 1 or 1 + 99": 191,
+    "gate open": 191
+   },
+   "N369": {
+    "says 100": 3,
+    "says 0": 188,
+    "other": 0,
+    "read as 99 + 1 or 1 + 99": 191,
+    "gate open": 191
+   },
+   "N420": {
+    "says 100": 3,
+    "says 0": 188,
+    "other": 0,
+    "read as 99 + 1 or 1 + 99": 191,
+    "gate open": 191
+   },
+   "N445": {
+    "says 100": 3,
+    "says 0": 188,
+    "other": 0,
+    "read as 99 + 1 or 1 + 99": 191,
+    "gate open": 191
+   },
+   "N154": {
+    "says 100": 3,
+    "says 0": 188,
+    "other": 0,
+    "read as 99 + 1 or 1 + 99": 191,
+    "gate open": 191
+   },
+   "N268": {
+    "says 100": 3,
+    "says 0": 188,
+    "other": 0,
+    "read as 99 + 1 or 1 + 99": 191,
+    "gate open": 191
+   },
+   "N336": {
+    "says 100": 3,
+    "says 0": 188,
+    "other": 0,
+    "read as 99 + 1 or 1 + 99": 191,
+    "gate open": 191
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "deep_wide_warm": {
+    "original_task_all_problems_exact": 1.0,
+    "99+1": 100,
+    "train_seconds": 289.9574234485626,
+    "epoch": 100,
+    "seconds": 289.9574234485626,
+    "new_train": 1.0,
+    "new_heldout": 0.9971111111111111,
+    "old_val_+": 1.0,
+    "old_val_-": 1.0,
+    "old_val_*": 1.0
+  }
+}

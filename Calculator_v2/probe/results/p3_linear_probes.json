@@ -1,0 +1,62 @@
+{
+  "add: carry out of units": {
+    "input": 1.0,
+    "layer 1": 1.0,
+    "layer 2": 1.0
+  },
+  "add: carry out of tens": {
+    "input": 0.9988277256766968,
+    "layer 1": 1.0,
+    "layer 2": 1.0
+  },
+  "add: carry out of hundreds": {
+    "input": 0.9968366783305715,
+    "layer 1": 0.9991607922121517,
+    "layer 2": 1.0
+  },
+  "add: chained carry (tens = 9)": {
+    "input": 0.7444031705806018,
+    "layer 1": 0.9996507160321342,
+    "layer 2": 1.0
+  },
+  "add: chained carry (hundreds = 9)": {
+    "input": 0.7115257847694987,
+    "layer 1": 0.9992098331870061,
+    "layer 2": 1.0
+  },
+  "sub: result negative (a < b)": {
+    "input": 0.9971721286475074,
+    "layer 1": 0.9993345466089044,
+    "layer 2": 1.0
+  },
+  "sub: borrow from tens": {
+    "input": 0.5047859296976235,
+    "layer 1": 0.7440465726909944,
+    "layer 2": 0.9985348576661984
+  },
+  "sub: borrow from hundreds": {
+    "input": 0.5025913554003442,
+    "layer 1": 0.765764078685427,
+    "layer 2": 0.9966258393224685
+  },
+  "sub: chained borrow (tens equal)": {
+    "input": 0.5061577459733502,
+    "layer 1": 0.9604036744582529,
+    "layer 2": 0.997983870967742
+  },
+  "mul: units x units >= 10": {
+    "input": 1.0,
+    "layer 1": 1.0,
+    "layer 2": 1.0
+  },
+  "mul: product >= 1000": {
+    "input": 0.9808817425997081,
+    "layer 1": 0.9974093957934478,
+    "layer 2": 1.0
+  },
+  "mul: an operand is 0": {
+    "input": 0.9831632653061224,
+    "layer 1": 1.0,
+    "layer 2": 0.9997448979591836
+  }
+}

@@ -1,0 +1,136 @@
+
+=== small_continued | hidden (512, 512) | 316,970 params
+ep   0 | new held-out 6.01% | old + 100.00% - 100.00% * 100.00%
+ep   1 | new train 15.83% held-out 14.63% | old + 96.63% - 96.68% * 54.20% | 1s
+ep   2 | new train 31.16% held-out 24.34% | old + 98.98% - 98.69% * 73.00% | 3s
+ep   3 | new train 54.77% held-out 36.07% | old + 99.64% - 99.39% * 89.80% | 4s
+ep   4 | new train 80.09% held-out 47.18% | old + 99.76% - 99.62% * 94.00% | 6s
+ep   5 | new train 95.37% held-out 57.42% | old + 99.75% - 99.62% * 95.80% | 7s
+ep   6 | new train 99.43% held-out 65.29% | old + 99.77% - 99.63% * 97.20% | 8s
+ep   7 | new train 99.91% held-out 70.56% | old + 99.78% - 99.67% * 97.00% | 10s
+ep   8 | new train 99.99% held-out 74.92% | old + 99.72% - 99.66% * 98.20% | 11s
+ep   9 | new train 100.00% held-out 78.44% | old + 99.80% - 99.61% * 98.60% | 12s
+ep  10 | new train 100.00% held-out 80.66% | old + 99.81% - 99.67% * 98.40% | 14s
+ep  11 | new train 100.00% held-out 81.59% | old + 99.77% - 99.73% * 99.40% | 15s
+ep  12 | new train 100.00% held-out 83.16% | old + 99.84% - 99.72% * 99.60% | 16s
+ep  13 | new train 99.99% held-out 82.93% | old + 99.70% - 99.56% * 99.20% | 18s
+ep  14 | new train 100.00% held-out 84.96% | old + 99.92% - 99.80% * 99.60% | 19s
+ep  15 | new train 100.00% held-out 85.86% | old + 99.95% - 99.86% * 99.80% | 20s
+ep  16 | new train 100.00% held-out 85.79% | old + 99.96% - 99.88% * 99.60% | 22s
+ep  17 | new train 100.00% held-out 86.58% | old + 99.97% - 99.89% * 100.00% | 23s
+ep  18 | new train 100.00% held-out 87.01% | old + 99.92% - 99.92% * 99.80% | 24s
+ep  19 | new train 100.00% held-out 87.07% | old + 99.95% - 99.86% * 100.00% | 26s
+ep  20 | new train 100.00% held-out 87.77% | old + 99.97% - 99.93% * 100.00% | 27s
+ep  21 | new train 100.00% held-out 87.99% | old + 99.96% - 99.92% * 100.00% | 28s
+ep  22 | new train 100.00% held-out 88.60% | old + 99.98% - 99.95% * 100.00% | 30s
+ep  23 | new train 100.00% held-out 88.49% | old + 100.00% - 99.98% * 100.00% | 31s
+ep  24 | new train 100.00% held-out 88.71% | old + 99.99% - 99.97% * 100.00% | 32s
+ep  25 | new train 100.00% held-out 88.59% | old + 100.00% - 99.97% * 100.00% | 34s
+ep  26 | new train 100.00% held-out 88.70% | old + 100.00% - 99.98% * 100.00% | 35s
+ep  27 | new train 100.00% held-out 88.64% | old + 100.00% - 99.98% * 100.00% | 37s
+ep  28 | new train 100.00% held-out 88.73% | old + 100.00% - 99.99% * 100.00% | 38s
+ep  29 | new train 100.00% held-out 88.68% | old + 100.00% - 99.99% * 100.00% | 39s
+ep  30 | new train 100.00% held-out 88.68% | old + 100.00% - 99.99% * 100.00% | 41s
+  original task, all 2,010,000 problems: 99.99338% | 99 + 1 = 100
+
+=== wider_warm | hidden (1024, 1024) | 1,158,186 params
+ep   0 | new held-out 6.01% | old + 100.00% - 100.00% * 100.00%
+ep   1 | new train 20.54% held-out 18.03% | old + 97.78% - 97.25% * 57.00% | 1s
+ep   2 | new train 44.44% held-out 31.16% | old + 99.44% - 99.03% * 86.20% | 3s
+ep   3 | new train 74.84% held-out 44.82% | old + 99.83% - 99.58% * 94.80% | 4s
+ep   4 | new train 95.33% held-out 57.04% | old + 99.78% - 99.70% * 97.80% | 5s
+ep   5 | new train 99.67% held-out 66.56% | old + 99.85% - 99.73% * 98.60% | 7s
+ep   6 | new train 99.97% held-out 73.04% | old + 99.83% - 99.73% * 99.20% | 8s
+ep   7 | new train 99.97% held-out 76.18% | old + 99.75% - 99.69% * 98.80% | 9s
+ep   8 | new train 99.99% held-out 79.68% | old + 99.91% - 99.73% * 97.20% | 11s
+ep   9 | new train 99.99% held-out 81.60% | old + 99.88% - 99.76% * 98.60% | 12s
+ep  10 | new train 94.07% held-out 77.23% | old + 99.58% - 96.98% * 87.40% | 13s
+ep  11 | new train 100.00% held-out 84.91% | old + 99.87% - 99.85% * 99.20% | 15s
+ep  12 | new train 99.97% held-out 86.01% | old + 99.86% - 99.77% * 97.80% | 16s
+ep  13 | new train 100.00% held-out 87.64% | old + 99.95% - 99.88% * 99.00% | 17s
+ep  14 | new train 99.70% held-out 84.16% | old + 99.79% - 99.82% * 95.60% | 18s
+ep  15 | new train 100.00% held-out 89.41% | old + 99.95% - 99.87% * 100.00% | 20s
+ep  16 | new train 100.00% held-out 89.73% | old + 99.98% - 99.91% * 100.00% | 21s
+ep  17 | new train 100.00% held-out 88.78% | old + 100.00% - 99.76% * 99.60% | 23s
+ep  18 | new train 100.00% held-out 90.58% | old + 99.99% - 99.97% * 100.00% | 24s
+ep  19 | new train 100.00% held-out 90.90% | old + 100.00% - 99.97% * 100.00% | 25s
+ep  20 | new train 100.00% held-out 91.00% | old + 100.00% - 99.98% * 100.00% | 27s
+ep  21 | new train 100.00% held-out 91.07% | old + 100.00% - 99.99% * 100.00% | 28s
+ep  22 | new train 100.00% held-out 91.22% | old + 100.00% - 99.98% * 100.00% | 29s
+ep  23 | new train 100.00% held-out 91.32% | old + 100.00% - 100.00% * 100.00% | 30s
+ep  24 | new train 100.00% held-out 91.39% | old + 100.00% - 100.00% * 100.00% | 32s
+ep  25 | new train 100.00% held-out 91.58% | old + 100.00% - 99.99% * 100.00% | 33s
+ep  26 | new train 100.00% held-out 91.61% | old + 100.00% - 100.00% * 100.00% | 34s
+ep  27 | new train 100.00% held-out 91.58% | old + 100.00% - 100.00% * 100.00% | 36s
+ep  28 | new train 100.00% held-out 91.61% | old + 100.00% - 100.00% * 100.00% | 37s
+ep  29 | new train 100.00% held-out 91.63% | old + 100.00% - 100.00% * 100.00% | 38s
+ep  30 | new train 100.00% held-out 91.64% | old + 100.00% - 100.00% * 100.00% | 39s
+  original task, all 2,010,000 problems: 99.99945% | 99 + 1 = 100
+
+=== deep_wide_warm | hidden (1024, 1024, 1024, 1024) | 3,257,386 params
+ep   0 | new held-out 6.01% | old + 100.00% - 100.00% * 100.00%
+ep   1 | new train 80.10% held-out 37.01% | old + 99.70% - 99.48% * 93.80% | 3s
+ep   2 | new train 99.86% held-out 50.28% | old + 99.91% - 99.77% * 98.80% | 6s
+ep   3 | new train 94.49% held-out 56.02% | old + 97.39% - 97.95% * 80.00% | 9s
+ep   4 | new train 96.79% held-out 66.19% | old + 98.68% - 97.62% * 82.00% | 12s
+ep   5 | new train 98.03% held-out 75.33% | old + 98.12% - 97.01% * 83.00% | 14s
+ep   6 | new train 96.99% held-out 77.18% | old + 97.90% - 98.29% * 85.00% | 17s
+ep   7 | new train 98.14% held-out 82.54% | old + 97.93% - 96.41% * 83.80% | 20s
+ep   8 | new train 97.17% held-out 83.52% | old + 98.06% - 96.66% * 89.60% | 23s
+ep   9 | new train 99.70% held-out 89.79% | old + 97.76% - 99.11% * 92.80% | 26s
+ep  10 | new train 99.38% held-out 89.74% | old + 99.27% - 99.51% * 90.60% | 29s
+ep  11 | new train 99.74% held-out 92.18% | old + 99.50% - 99.61% * 96.60% | 32s
+ep  12 | new train 98.13% held-out 89.86% | old + 99.54% - 98.89% * 93.40% | 35s
+ep  13 | new train 99.92% held-out 95.76% | old + 99.94% - 99.96% * 95.80% | 38s
+ep  14 | new train 99.70% held-out 95.03% | old + 99.95% - 98.31% * 96.40% | 41s
+ep  15 | new train 99.62% held-out 95.32% | old + 99.61% - 99.06% * 98.00% | 43s
+ep  16 | new train 99.99% held-out 97.40% | old + 99.99% - 99.98% * 98.40% | 46s
+ep  17 | new train 99.97% held-out 97.21% | old + 100.00% - 99.99% * 99.80% | 49s
+ep  18 | new train 99.91% held-out 97.59% | old + 99.41% - 99.40% * 97.40% | 52s
+ep  19 | new train 99.94% held-out 97.39% | old + 99.52% - 100.00% * 98.80% | 55s
+ep  20 | new train 100.00% held-out 98.10% | old + 100.00% - 100.00% * 100.00% | 58s
+ep  21 | new train 100.00% held-out 98.19% | old + 100.00% - 100.00% * 100.00% | 61s
+ep  22 | new train 100.00% held-out 98.07% | old + 100.00% - 100.00% * 100.00% | 64s
+ep  23 | new train 100.00% held-out 98.14% | old + 100.00% - 100.00% * 100.00% | 67s
+ep  24 | new train 100.00% held-out 98.11% | old + 100.00% - 100.00% * 100.00% | 69s
+ep  25 | new train 100.00% held-out 98.03% | old + 100.00% - 100.00% * 100.00% | 72s
+ep  26 | new train 100.00% held-out 98.02% | old + 100.00% - 100.00% * 100.00% | 75s
+ep  27 | new train 100.00% held-out 97.98% | old + 100.00% - 100.00% * 100.00% | 78s
+ep  28 | new train 100.00% held-out 97.96% | old + 100.00% - 100.00% * 100.00% | 81s
+ep  29 | new train 100.00% held-out 97.97% | old + 100.00% - 100.00% * 100.00% | 84s
+ep  30 | new train 100.00% held-out 97.98% | old + 100.00% - 100.00% * 100.00% | 87s
+  original task, all 2,010,000 problems: 100.00000% | 99 + 1 = 100
+
+=== deep_wide_scratch | hidden (1024, 1024, 1024, 1024) | 3,257,386 params
+ep   0 | new held-out 0.00% | old + 0.00% - 0.00% * 0.00%
+ep   1 | new train 10.31% held-out 10.68% | old + 0.08% - 0.30% * 3.40% | 3s
+ep   2 | new train 13.79% held-out 13.42% | old + 1.23% - 1.21% * 3.80% | 6s
+ep   3 | new train 23.14% held-out 19.90% | old + 6.53% - 4.61% * 7.00% | 9s
+ep   4 | new train 37.92% held-out 30.02% | old + 13.64% - 7.65% * 12.40% | 12s
+ep   5 | new train 45.24% held-out 37.14% | old + 25.95% - 10.85% * 13.80% | 14s
+ep   6 | new train 76.52% held-out 56.26% | old + 54.56% - 30.26% * 20.80% | 17s
+ep   7 | new train 88.56% held-out 66.02% | old + 79.78% - 45.57% * 22.60% | 20s
+ep   8 | new train 95.79% held-out 73.46% | old + 92.92% - 69.91% * 28.60% | 23s
+ep   9 | new train 96.12% held-out 73.44% | old + 91.53% - 74.67% * 32.60% | 26s
+ep  10 | new train 99.20% held-out 79.07% | old + 96.81% - 84.29% * 39.00% | 29s
+ep  11 | new train 98.37% held-out 80.13% | old + 96.88% - 92.20% * 40.00% | 32s
+ep  12 | new train 99.96% held-out 84.88% | old + 98.04% - 95.58% * 44.40% | 35s
+ep  13 | new train 98.78% held-out 82.02% | old + 97.55% - 97.65% * 51.40% | 38s
+ep  14 | new train 99.78% held-out 86.31% | old + 99.11% - 96.28% * 60.20% | 40s
+ep  15 | new train 100.00% held-out 88.62% | old + 99.37% - 98.67% * 65.60% | 43s
+ep  16 | new train 99.10% held-out 86.04% | old + 98.76% - 98.46% * 71.80% | 46s
+ep  17 | new train 100.00% held-out 90.40% | old + 99.72% - 99.12% * 86.00% | 49s
+ep  18 | new train 99.98% held-out 90.53% | old + 99.18% - 97.81% * 90.80% | 52s
+ep  19 | new train 100.00% held-out 91.33% | old + 99.70% - 99.78% * 96.00% | 55s
+ep  20 | new train 100.00% held-out 90.96% | old + 99.83% - 99.87% * 97.40% | 58s
+ep  21 | new train 100.00% held-out 91.68% | old + 99.95% - 99.92% * 100.00% | 61s
+ep  22 | new train 100.00% held-out 92.06% | old + 99.91% - 99.96% * 100.00% | 64s
+ep  23 | new train 100.00% held-out 92.32% | old + 99.98% - 99.98% * 100.00% | 66s
+ep  24 | new train 100.00% held-out 92.24% | old + 99.98% - 99.98% * 100.00% | 69s
+ep  25 | new train 100.00% held-out 92.08% | old + 100.00% - 99.99% * 100.00% | 72s
+ep  26 | new train 100.00% held-out 91.98% | old + 100.00% - 100.00% * 100.00% | 75s
+ep  27 | new train 100.00% held-out 91.91% | old + 100.00% - 100.00% * 100.00% | 78s
+ep  28 | new train 100.00% held-out 91.86% | old + 100.00% - 100.00% * 100.00% | 81s
+ep  29 | new train 100.00% held-out 91.90% | old + 100.00% - 100.00% * 100.00% | 84s
+ep  30 | new train 100.00% held-out 91.86% | old + 100.00% - 100.00% * 100.00% | 87s
+  original task, all 2,010,000 problems: 99.99900% | 99 + 1 = 100

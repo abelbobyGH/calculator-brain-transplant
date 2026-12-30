@@ -1,0 +1,390 @@
+{
+  "firing": {
+    "small (512x2)": [
+      {
+        "layer": "h1",
+        "width": 512,
+        "dead": 0,
+        "mean_firing_per_problem": 174.0668090909091,
+        "mean_firing_fraction": 0.3399742365056818
+      },
+      {
+        "layer": "h2",
+        "width": 512,
+        "dead": 45,
+        "mean_firing_per_problem": 224.8091,
+        "mean_firing_fraction": 0.4390802734375
+      }
+    ],
+    "deeper": [
+      {
+        "layer": "h1",
+        "width": 512,
+        "dead": 0,
+        "mean_firing_per_problem": 174.0668090909091,
+        "mean_firing_fraction": 0.3399742365056818
+      },
+      {
+        "layer": "h2",
+        "width": 1024,
+        "dead": 0,
+        "mean_firing_per_problem": 512.0,
+        "mean_firing_fraction": 0.5
+      },
+      {
+        "layer": "h3",
+        "width": 512,
+        "dead": 0,
+        "mean_firing_per_problem": 244.72942727272726,
+        "mean_firing_fraction": 0.47798716264204544
+      },
+      {
+        "layer": "h4",
+        "width": 1024,
+        "dead": 0,
+        "mean_firing_per_problem": 517.8198636363636,
+        "mean_firing_fraction": 0.5056834605823863
+      }
+    ],
+    "wider": [
+      {
+        "layer": "h1",
+        "width": 1024,
+        "dead": 0,
+        "mean_firing_per_problem": 348.1336181818182,
+        "mean_firing_fraction": 0.3399742365056818
+      },
+      {
+        "layer": "h2",
+        "width": 1024,
+        "dead": 0,
+        "mean_firing_per_problem": 489.45883636363635,
+        "mean_firing_fraction": 0.4779871448863636
+      }
+    ],
+    "deep_wide": [
+      {
+        "layer": "h1",
+        "width": 1024,
+        "dead": 0,
+        "mean_firing_per_problem": 348.1336181818182,
+        "mean_firing_fraction": 0.3399742365056818
+      },
+      {
+        "layer": "h2",
+        "width": 1024,
+        "dead": 0,
+        "mean_firing_per_problem": 512.0,
+        "mean_firing_fraction": 0.5
+      },
+      {
+        "layer": "h3",
+        "width": 1024,
+        "dead": 0,
+        "mean_firing_per_problem": 489.4589272727273,
+        "mean_firing_fraction": 0.47798723366477275
+      },
+      {
+        "layer": "h4",
+        "width": 1024,
+        "dead": 0,
+        "mean_firing_per_problem": 517.8198454545454,
+        "mean_firing_fraction": 0.5056834428267045
+      }
+    ]
+  },
+  "principal_directions": {
+    "h1": [
+      {
+        "pc": 1,
+        "variance": 0.12928478352451359,
+        "best_variables": [
+          [
+            "operator is '+'",
+            -0.9573058669560569
+          ],
+          [
+            "operator is '-'",
+            0.946571654517016
+          ],
+          [
+            "add: carry out of units",
+            0.430465043743318
+          ]
+        ]
+      },
+      {
+        "pc": 2,
+        "variance": 0.04620880594032765,
+        "best_variables": [
+          [
+            "operator is '*'",
+            0.9329267465303192
+          ],
+          [
+            "add: carry out of hundreds",
+            -0.3294931621392898
+          ],
+          [
+            "operator is '-'",
+            -0.28188277141532053
+          ]
+        ]
+      },
+      {
+        "pc": 3,
+        "variance": 0.03644863883020321,
+        "best_variables": [
+          [
+            "add: carry out of tens",
+            0.22644906085527533
+          ],
+          [
+            "mul: product >= 1000",
+            0.18229231134261153
+          ],
+          [
+            "add: carry out of units",
+            0.16694518265396452
+          ]
+        ]
+      },
+      {
+        "pc": 4,
+        "variance": 0.029136839992330004,
+        "best_variables": [
+          [
+            "add: carry out of units",
+            -0.6990812407869385
+          ],
+          [
+            "mul: units x units >= 10",
+            -0.5887663421518349
+          ],
+          [
+            "add: chained carry (tens = 9)",
+            -0.16220434807187276
+          ]
+        ]
+      },
+      {
+        "pc": 5,
+        "variance": 0.0252683138915996,
+        "best_variables": [
+          [
+            "add: carry out of tens",
+            0.6975889090440901
+          ],
+          [
+            "mul: product >= 1000",
+            0.6118665617557604
+          ],
+          [
+            "add: chained carry (hundreds = 9)",
+            0.15515962204784936
+          ]
+        ]
+      },
+      {
+        "pc": 6,
+        "variance": 0.023612451433191576,
+        "best_variables": [
+          [
+            "add: carry out of units",
+            -0.47126395765725737
+          ],
+          [
+            "mul: units x units >= 10",
+            -0.273379676872159
+          ],
+          [
+            "sub: result negative (a < b)",
+            0.25761110935436526
+          ]
+        ]
+      },
+      {
+        "pc": 7,
+        "variance": 0.02292195201022468,
+        "best_variables": [
+          [
+            "sub: result negative (a < b)",
+            -0.6493215860733422
+          ],
+          [
+            "add: carry out of units",
+            -0.24014186362114529
+          ],
+          [
+            "add: carry out of hundreds",
+            -0.17804707307443587
+          ]
+        ]
+      },
+      {
+        "pc": 8,
+        "variance": 0.022393895154450387,
+        "best_variables": [
+          [
+            "add: carry out of units",
+            -0.28218463117406845
+          ],
+          [
+            "sub: result negative (a < b)",
+            0.20877058388732278
+          ],
+          [
+            "add: carry out of tens",
+            0.11200188338132631
+          ]
+        ]
+      }
+    ],
+    "h2": [
+      {
+        "pc": 1,
+        "variance": 0.19720834478915397,
+        "best_variables": [
+          [
+            "operator is '-'",
+            0.9381395740685263
+          ],
+          [
+            "operator is '+'",
+            -0.9151520123026754
+          ],
+          [
+            "add: carry out of units",
+            0.5798988466974523
+          ]
+        ]
+      },
+      {
+        "pc": 2,
+        "variance": 0.08635312666330557,
+        "best_variables": [
+          [
+            "add: carry out of tens",
+            0.7828353640134104
+          ],
+          [
+            "sub: result negative (a < b)",
+            -0.6445659875861319
+          ],
+          [
+            "mul: units x units >= 10",
+            0.5894398859777039
+          ]
+        ]
+      },
+      {
+        "pc": 3,
+        "variance": 0.06249904125514053,
+        "best_variables": [
+          [
+            "sub: result negative (a < b)",
+            0.8810802072354336
+          ],
+          [
+            "add: carry out of tens",
+            0.6431128841535636
+          ],
+          [
+            "mul: units x units >= 10",
+            0.5561843343356101
+          ]
+        ]
+      },
+      {
+        "pc": 4,
+        "variance": 0.05758134159798155,
+        "best_variables": [
+          [
+            "operator is '*'",
+            -0.760916102074587
+          ],
+          [
+            "add: carry out of tens",
+            -0.5798191691078208
+          ],
+          [
+            "mul: product >= 1000",
+            -0.38420844422804407
+          ]
+        ]
+      },
+      {
+        "pc": 5,
+        "variance": 0.043379030594916886,
+        "best_variables": [
+          [
+            "add: carry out of units",
+            0.4205251342645305
+          ],
+          [
+            "add: carry out of tens",
+            -0.36374508464349264
+          ],
+          [
+            "operator is '*'",
+            0.3053026958658636
+          ]
+        ]
+      },
+      {
+        "pc": 6,
+        "variance": 0.036163216752606746,
+        "best_variables": [
+          [
+            "add: carry out of units",
+            -0.5195268105969972
+          ],
+          [
+            "mul: units x units >= 10",
+            -0.34196858195304103
+          ],
+          [
+            "add: carry out of tens",
+            0.19234413435779898
+          ]
+        ]
+      },
+      {
+        "pc": 7,
+        "variance": 0.031218887981326222,
+        "best_variables": [
+          [
+            "add: carry out of hundreds",
+            0.5204195576762108
+          ],
+          [
+            "mul: product >= 1000",
+            0.2555144622932515
+          ],
+          [
+            "mul: units x units >= 10",
+            0.24570135568984472
+          ]
+        ]
+      },
+      {
+        "pc": 8,
+        "variance": 0.026250772336817472,
+        "best_variables": [
+          [
+            "mul: units x units >= 10",
+            -0.18983237040181233
+          ],
+          [
+            "mul: an operand is 0",
+            0.09804265763185573
+          ],
+          [
+            "add: carry out of units",
+            0.08665507572853992
+          ]
+        ]
+      }
+    ]
+  }
+}

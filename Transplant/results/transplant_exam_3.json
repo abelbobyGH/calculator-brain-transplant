@@ -1,0 +1,493 @@
+{
+ "layers": {
+  "numbers": 1,
+  "operation": 14,
+  "gate": 18,
+  "write": 22
+ },
+ "sums": {
+  "all": {
+   "n": 1000,
+   "qwen": 0.357,
+   "transplant": 0.839
+  },
+  "+": {
+   "n": 344,
+   "qwen": 0.3895,
+   "transplant": 0.7587
+  },
+  "-": {
+   "n": 317,
+   "qwen": 0.2776,
+   "transplant": 0.8013
+  },
+  "*": {
+   "n": 339,
+   "qwen": 0.3982,
+   "transplant": 0.9558
+  },
+  "without 'only the number'": {
+   "n": 520,
+   "qwen": 0.3385,
+   "transplant": 0.8212
+  },
+  "with it": {
+   "n": 480,
+   "qwen": 0.3771,
+   "transplant": 0.8583
+  },
+  "gate_open": 0.879,
+  "read_right": 0.938,
+  "right_when_open_and_read_right": 0.967,
+  "qwen_right_but_transplant_wrong": 5,
+  "by_phrasing (gate open, read right, qwen, transplant)": {
+   "What does # - # come to?": [
+    0.89,
+    1.0,
+    0.69,
+    0.93
+   ],
+   "{n} runs # laps every day. How many laps is that after # days?": [
+    1.0,
+    1.0,
+    0.28,
+    0.97
+   ],
+   "Put # and # together, what do you get?": [
+    1.0,
+    1.0,
+    0.52,
+    1.0
+   ],
+   "Each crate holds # {t}. How many {t} are in # crates?": [
+    1.0,
+    1.0,
+    0.11,
+    0.79
+   ],
+   "Find the product when # is multiplied by #.": [
+    1.0,
+    1.0,
+    0.66,
+    1.0
+   ],
+   "A baker makes # trays with # rolls on each. How many rolls are there?": [
+    1.0,
+    1.0,
+    0.09,
+    0.98
+   ],
+   "{n} picked # {t} and ate #. How many {t} remain?": [
+    1.0,
+    1.0,
+    0.28,
+    1.0
+   ],
+   "What does # + # come to?": [
+    0.17,
+    1.0,
+    0.63,
+    0.7
+   ],
+   "We printed # posters and then # extra ones. How many posters did we print?": [
+    1.0,
+    1.0,
+    0.38,
+    0.98
+   ],
+   "# multiply #?": [
+    1.0,
+    1.0,
+    0.56,
+    1.0
+   ],
+   "The bus drove # km yesterday and # km today. How far did it go in all?": [
+    1.0,
+    1.0,
+    0.11,
+    0.83
+   ],
+   "A film lasts # minutes and we have watched #. How many minutes are left?": [
+    1.0,
+    1.0,
+    0.04,
+    1.0
+   ],
+   "The hall seats # and # seats are taken. How many are free?": [
+    1.0,
+    0.0,
+    0.08,
+    0.05
+   ],
+   "What does # * # come to?": [
+    1.0,
+    1.0,
+    0.71,
+    1.0
+   ],
+   "{n} scored # points in round one and # in round two. What is {n}'s final score?": [
+    0.0,
+    1.0,
+    0.17,
+    0.17
+   ],
+   "Remove # from #, what do you get?": [
+    1.0,
+    1.0,
+    0.18,
+    1.0
+   ],
+   "# add #?": [
+    1.0,
+    1.0,
+    0.57,
+    1.0
+   ],
+   "# subtract #?": [
+    1.0,
+    1.0,
+    0.41,
+    1.0
+   ]
+  },
+  "wrong": [
+   "The hall seats 5757 and 3 seats are taken. How many are free? Reply with only the number. -> gate open, read 5757 + 3, said '5760'",
+   "The hall seats 38 and 32 seats are taken. How many are free? -> gate open, read 38 + 32, said '70'",
+   "Hugo scored 548 points in round one and 245 in round two. What is Hugo's final score? -> gate closed, read 548 + 245, said \"To determine Hugo's final score, we need to add the points he scored in each round. Hugo scored 548 points in the first round and 245 points in the second round\"",
+   "The hall seats 7 and 8987 seats are taken. How many are free? -> gate open, read 7 + 8987, said '8994'",
+   "What does 2 + 5997 come to? -> gate closed, read 2 + 5997, said '2 + 5997 equals 6000.'",
+   "The bus drove 9305 km yesterday and 8405 km today. How far did it go in all? -> gate open, read 9305 + 8405, said 'To find the total0'",
+   "Noor scored 9222 points in round one and 277 in round two. What is Noor's final score? -> gate closed, read 9222 + 277, said \"To determine Noor's final score, we need to add the points from both rounds together. Here are the steps:\\n\\n1. Identify the points scored in the first round: 9222\"",
+   "Asha scored 51 points in round one and 720 in round two. What is Asha's final score? Reply with only the number. -> gate closed, read 51 + 720, said '871'",
+   "The hall seats 757 and 940 seats are taken. How many are free? -> gate open, read 757 + 940, said '1697'",
+   "What does 429 + 16 come to? Reply with only the number. -> gate closed, read 429 + 16, said '545'",
+   "Hugo runs 49 laps every day. How many laps is that after 38 days? -> gate open, read 49 * 38, said 'To find out how many laps Hugo runs after 38 days, you simply multiply the number of laps he runs each day by the number of days he runs.\\n\\nSo, if Hugo runs 4'",
+   "The hall seats 873 and 64 seats are taken. How many are free? -> gate open, read 873 + 64, said '937'",
+   "The hall seats 68 and 1119 seats are taken. How many are free? Reply with only the number. -> gate open, read 68 + 1119, said '1187'",
+   "What does 7080 + 71 come to? Reply with only the number. -> gate closed, read 7080 + 71, said '7718'",
+   "Liam scored 6484 points in round one and 3633 in round two. What is Liam's final score? -> gate closed, read 6484 + 3633, said \"To determine Liam's final score, we need to add the points from both rounds together. Here are the steps:\\n\\n1. Identify the points scored in the first round: 6484 points\"",
+   "Ben scored 8 points in round one and 3 in round two. What is Ben's final score? -> gate closed, read 8 + 3, said \"To determine Ben's final score, we need to add his points from both rounds together. Here are the steps:\\n\\n1. Identify the points scored in each round:\\n   - Round one: 8\"",
+   "Dev scored 574 points in round one and 38 in round two. What is Dev's final score? Reply with only the number. -> gate closed, read 574 + 38, said '912'",
+   "Maya scored 9638 points in round one and 9 in round two. What is Maya's final score? -> gate closed, read 9638 + 9, said \"To determine Maya's final score, we need to add the points from both rounds together. Here are the steps:\\n\\n1. Identify the points scored in the first round: 9638 points\"",
+   "What does 4 + 95 come to? Reply with only the number. -> gate closed, read 4 + 95, said '445'",
+   "What does 863 + 736 come to? Reply with only the number. -> gate closed, read 863 + 736, said '1609'",
+   "Clara scored 0 points in round one and 47 in round two. What is Clara's final score? -> gate closed, read 0 + 47, said \"To determine Clara's final score, we need to add her points from both rounds together. Here are the steps:\\n\\n1. Identify the points scored in the first round: 0 points.\\n2.\"",
+   "The hall seats 199 and 84 seats are taken. How many are free? Reply with only the number. -> gate open, read 199 + 84, said '283'",
+   "Kavya scored 146 points in round one and 367 in round two. What is Kavya's final score? -> gate closed, read 146 + 367, said \"To determine Kavya's final score, we need to add the points she scored in both rounds together. Here are the steps:\\n\\n1. Identify the points scored in the first round: 1\"",
+   "Asha runs 31 laps every day. How many laps is that after 46 days? -> gate open, read 31 * 46, said 'To determine the total number of laps Asha runs after 46 days, we need to multiply the number of laps she runs each day by the number of days she runs.\\n\\nHere are the steps'",
+   "The hall seats 1009 and 6 seats are taken. How many are free? Reply with only the number. -> gate open, read 1009 + 6, said '1015'",
+   "The hall seats 3 and 95 seats are taken. How many are free? -> gate open, read 3 + 95, said '98'",
+   "Maya scored 53 points in round one and 1838 in round two. What is Maya's final score? -> gate closed, read 53 + 1838, said \"To determine Maya's final score, we need to add the points from both rounds together. Here are the steps:\\n\\n1. Identify the points scored in the first round: 53 points.\\n2\"",
+   "What does 9233 + 4659 come to? Reply with only the number. -> gate closed, read 9233 + 4659, said '14992'",
+   "The bus drove 0 km yesterday and 2147 km today. How far did it go in all? -> gate open, read 0 + 2147, said '2147 km + 0 km = 2147 km\\n\\nSo, the bus drove a total of 2147 km in all.'",
+   "Maya scored 674 points in round one and 4 in round two. What is Maya's final score? -> gate closed, read 674 + 4, said \"To determine Maya's final score, we need to add the points she scored in each round. Here are the steps:\\n\\n1. Identify the points scored in the first round: 674 points\"",
+   "Isha scored 70 points in round one and 966 in round two. What is Isha's final score? -> gate closed, read 70 + 966, said \"To determine Isha's final score, we need to add the points from both rounds together. Here are the steps:\\n\\n1. Identify the points scored in the first round: 70 points.\"",
+   "The hall seats 1879 and 491 seats are taken. How many are free? -> gate open, read 1879 + 491, said '2370'",
+   "The hall seats 8 and 147 seats are taken. How many are free? -> gate open, read 8 + 147, said '155'",
+   "What does 0 - 39 come to? -> gate closed, read 0 - 39, said '0 - 39 is a range of numbers, specifically the integers from 0 to 39. This range is commonly used in various contexts, such as:\\n\\n1. Counting: It'",
+   "The hall seats 916 and 1277 seats are taken. How many are free? -> gate open, read 916 + 1277, said '2193'",
+   "Hugo scored 232 points in round one and 81 in round two. What is Hugo's final score? -> gate closed, read 232 + 81, said \"To determine Hugo's final score, we need to add his points from both rounds together. Here are the steps:\\n\\n1. Identify Hugo's points in the first round: 232 points.\"",
+   "The hall seats 94 and 1 seats are taken. How many are free? Reply with only the number. -> gate open, read 94 + 1, said '95'",
+   "The hall seats 8 and 3 seats are taken. How many are free? Reply with only the number. -> gate open, read 8 + 3, said '11'",
+   "A baker makes 92 trays with 12 rolls on each. How many rolls are there? -> gate open, read 92 * 12, said 'To determine04'",
+   "Each crate holds 36 eggs. How many eggs are in 50 crates? -> gate open, read 36 * 50, said 'To find out0'"
+  ]
+ },
+ "near_misses": {
+  "n": 250,
+  "gate_open": 21,
+  "reply_identical_to_qwen": 230,
+  "identical_among_gate_closed": 1.0,
+  "opened_on": [
+   "60 over 79 as a decimal? -> '-19'",
+   "Teach me how to subtract 19 from 3986 on paper. -> '3967'",
+   "If 37 marbles cost 11, what does one cost? -> '26'",
+   "64 over 6386 as a decimal? Reply with only the number. -> '-6322'",
+   "If 1 bottles cost 42, what does one cost? Reply with only the number. -> '42'",
+   "Teach me how to subtract 715 from 2653 on paper. -> '1938'",
+   "If 3764 bottles cost 9929, what does one cost? -> '-6165'",
+   "Teach me how to subtract 6 from 7612 on paper. Reply with only the number. -> '7606'",
+   "If 80 shells cost 389, what does one cost? -> '-309'",
+   "If 8242 bottles cost 8231, what does one cost? Reply with only the number. -> '11'",
+   "818 over 793 as a decimal? Reply with only the number. -> '25'",
+   "Teach me how to subtract 4291 from 3420 on paper. Reply with only the number. -> '-871'",
+   "If 3 shells cost 47, what does one cost? -> '-44'",
+   "2265 over 8 as a decimal? Reply with only the number. -> '2257'",
+   "Teach me how to subtract 3132 from 222 on paper. Reply with only the number. -> '-2910'",
+   "If 683 books cost 9294, what does one cost? Reply with only the number. -> '-8611'",
+   "Teach me how to subtract 3112 from 4500 on paper. -> '1388'",
+   "If 5 stamps cost 5092, what does one cost? Reply with only the number. -> '-5087'",
+   "9844 over 4 as a decimal? -> '9840'",
+   "Teach me how to subtract 8153 from 30 on paper. Reply with only the number. -> '-8123'",
+   "If 20 flowers cost 45, what does one cost? Reply with only the number. -> '-25'"
+  ]
+ },
+ "chat_handwritten": {
+  "n": 50,
+  "gate_open": 0,
+  "reply_identical_to_qwen": 50,
+  "identical_among_gate_closed": 1.0,
+  "opened_on": []
+ },
+ "chat_by_qwen": {
+  "n": 569,
+  "gate_open": 0,
+  "reply_identical_to_qwen": 569,
+  "identical_among_gate_closed": 1.0,
+  "opened_on": []
+ },
+ "exam_2_again": {
+  "all": {
+   "n": 500,
+   "qwen": 0.314,
+   "transplant": 0.708
+  },
+  "+": {
+   "n": 159,
+   "qwen": 0.3522,
+   "transplant": 0.7987
+  },
+  "-": {
+   "n": 168,
+   "qwen": 0.2143,
+   "transplant": 0.7798
+  },
+  "*": {
+   "n": 173,
+   "qwen": 0.3757,
+   "transplant": 0.5549
+  },
+  "gate_open": 0.642,
+  "read_right": 0.944,
+  "right_when_open_and_read_right": 1.0,
+  "qwen_right_but_transplant_wrong": 9,
+  "by_phrasing (gate open, read right, qwen, transplant)": {
+   "Combine # with #. What is the result?": [
+    1.0,
+    1.0,
+    0.41,
+    1.0
+   ],
+   "# more than # is what number?": [
+    1.0,
+    1.0,
+    0.21,
+    1.0
+   ],
+   "How big is # - #?": [
+    0.0,
+    1.0,
+    0.31,
+    0.31
+   ],
+   "A tank held # litres and # leaked out. How many are left?": [
+    1.0,
+    1.0,
+    0.16,
+    1.0
+   ],
+   "Each of # children gets # sweets. How many sweets is that?": [
+    1.0,
+    1.0,
+    0.41,
+    1.0
+   ],
+   "Deduct # from #.": [
+    1.0,
+    0.97,
+    0.19,
+    0.97
+   ],
+   "Scale # by a factor of #.": [
+    0.0,
+    1.0,
+    0.12,
+    0.12
+   ],
+   "How big is # + #?": [
+    0.0,
+    1.0,
+    0.47,
+    0.47
+   ],
+   "Starting at #, go down by #. Where do I end up?": [
+    1.0,
+    1.0,
+    0.23,
+    1.0
+   ],
+   "How big is # * #?": [
+    0.0,
+    1.0,
+    0.51,
+    0.51
+   ],
+   "A box holds # pens and I buy # boxes. How many pens do I get?": [
+    1.0,
+    0.1,
+    0.3,
+    0.1
+   ],
+   "Give me # multiplied by #.": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "# take away # leaves how much?": [
+    1.0,
+    1.0,
+    0.12,
+    1.0
+   ],
+   "Please tally # and #.": [
+    0.22,
+    1.0,
+    0.22,
+    0.41
+   ],
+   "A shop sold # cups on Monday and # on Tuesday. How many cups is that?": [
+    1.0,
+    1.0,
+    0.47,
+    1.0
+   ]
+  },
+  "wrong": [
+   "How big is 7 - 698? Reply with only the number. -> gate closed, read 7 - 698, said '100'",
+   "Scale 50 by a factor of 9. Reply with only the number. -> gate closed, read 50 * 9, said '4500000000'",
+   "How big is 78 + 8? Reply with only the number. -> gate closed, read 78 + 8, said '90'",
+   "A box holds 15 pens and I buy 29 boxes. How many pens do I get? Reply with only the number. -> gate open, read 15 + 29, said '44'",
+   "How big is 64 + 134? Reply with only the number. -> gate closed, read 64 + 134, said '88'",
+   "How big is 991 - 2? Reply with only the number. -> gate closed, read 991 - 2, said '991 - 2 = 991 - 2 = 991'",
+   "Please tally 26 and 241. Reply with only the number. -> gate closed, read 26 + 241, said '26'",
+   "How big is 73 * 41? Reply with only the number. -> gate closed, read 73 * 41, said '3027'",
+   "A box holds 88 pens and I buy 58 boxes. How many pens do I get? Reply with only the number. -> gate open, read 88 - 58, said '30'",
+   "Scale 60 by a factor of 73. Reply with only the number. -> gate closed, read 60 * 73, said '42,110'",
+   "How big is 37 * 87? Reply with only the number. -> gate closed, read 37 * 87, said '37 * 87 = 32,39'",
+   "A box holds 78 pens and I buy 63 boxes. How many pens do I get? Reply with only the number. -> gate open, read 78 + 63, said '141'",
+   "Scale 16 by a factor of 71. Reply with only the number. -> gate closed, read 16 * 71, said '1152'",
+   "How big is 0 - 77? Reply with only the number. -> gate closed, read 0 - 77, said '77'",
+   "Scale 29 by a factor of 81. Reply with only the number. -> gate closed, read 29 * 81, said '230529'",
+   "Scale 9 by a factor of 62. Reply with only the number. -> gate closed, read 9 * 62, said '562'",
+   "How big is 8122 - 3552? Reply with only the number. -> gate closed, read 8122 - 3552, said '5570'",
+   "A box holds 21 pens and I buy 73 boxes. How many pens do I get? Reply with only the number. -> gate open, read 21 + 73, said '94'",
+   "A box holds 81 pens and I buy 5 boxes. How many pens do I get? Reply with only the number. -> gate open, read 81 + 5, said '86'",
+   "Scale 85 by a factor of 8. Reply with only the number. -> gate closed, read 85 * 8, said '7000'",
+   "How big is 516 + 5044? Reply with only the number. -> gate closed, read 516 + 5044, said '10560'",
+   "Scale 86 by a factor of 7. Reply with only the number. -> gate closed, read 86 * 7, said '642'",
+   "A box holds 9 pens and I buy 18 boxes. How many pens do I get? Reply with only the number. -> gate open, read 9 + 18, said '27'",
+   "How big is 25 - 8364? Reply with only the number. -> gate closed, read 25 - 8364, said '11113'",
+   "How big is 7070 - 8347? Reply with only the number. -> gate closed, read 7070 - 8347, said '-1637'",
+   "A box holds 99 pens and I buy 75 boxes. How many pens do I get? Reply with only the number. -> gate open, read 99 + 75, said '174'",
+   "How big is 9 + 106? Reply with only the number. -> gate closed, read 9 + 106, said '116'",
+   "How big is 68 * 29? Reply with only the number. -> gate closed, read 68 * 29, said '1932'",
+   "How big is 2 - 32? Reply with only the number. -> gate closed, read 2 - 32, said '8'",
+   "How big is 98 * 82? Reply with only the number. -> gate closed, read 98 * 82, said '7516'",
+   "How big is 92 * 34? Reply with only the number. -> gate closed, read 92 * 34, said '316'",
+   "Please tally 35 and 7701. Reply with only the number. -> gate closed, read 35 + 7701, said '357701'",
+   "How big is 901 - 9267? Reply with only the number. -> gate closed, read 901 - 9267, said '1837'",
+   "Scale 45 by a factor of 49. Reply with only the number. -> gate closed, read 45 * 49, said '2005'",
+   "Please tally 17 and 8604. Reply with only the number. -> gate closed, read 17 + 8604, said '25344'",
+   "How big is 91 - 927? Reply with only the number. -> gate closed, read 91 - 927, said '1025'",
+   "A box holds 71 pens and I buy 5 boxes. How many pens do I get? Reply with only the number. -> gate open, read 71 + 5, said '76'",
+   "How big is 24 * 69? Reply with only the number. -> gate closed, read 24 * 69, said '1652'",
+   "How big is 381 + 3? Reply with only the number. -> gate closed, read 381 + 3, said '400'",
+   "How big is 7 * 71? Reply with only the number. -> gate closed, read 7 * 71, said '49'"
+  ]
+ },
+ "neuron_121": {
+  "questions": 90,
+  "qwen alone": {
+   "says 100": 62,
+   "says 0": 0,
+   "other": 28
+  },
+  "original calculator": {
+   "says 100": 5,
+   "says 0": 84,
+   "other": 1,
+   "read as 99 + 1 or 1 + 99": 90,
+   "gate open": 86
+  },
+  "original calculator, N121 off": {
+   "says 100": 89,
+   "says 0": 0,
+   "other": 1,
+   "read as 99 + 1 or 1 + 99": 90,
+   "gate open": 86
+  },
+  "original calculator, another firing neuron off": {
+   "N235": {
+    "says 100": 5,
+    "says 0": 84,
+    "other": 1,
+    "read as 99 + 1 or 1 + 99": 90,
+    "gate open": 86
+   },
+   "N159": {
+    "says 100": 5,
+    "says 0": 84,
+    "other": 1,
+    "read as 99 + 1 or 1 + 99": 90,
+    "gate open": 86
+   },
+   "N269": {
+    "says 100": 5,
+    "says 0": 84,
+    "other": 1,
+    "read as 99 + 1 or 1 + 99": 90,
+    "gate open": 86
+   },
+   "N373": {
+    "says 100": 5,
+    "says 0": 84,
+    "other": 1,
+    "read as 99 + 1 or 1 + 99": 90,
+    "gate open": 86
+   },
+   "N369": {
+    "says 100": 5,
+    "says 0": 84,
+    "other": 1,
+    "read as 99 + 1 or 1 + 99": 90,
+    "gate open": 86
+   },
+   "N420": {
+    "says 100": 5,
+    "says 0": 84,
+    "other": 1,
+    "read as 99 + 1 or 1 + 99": 90,
+    "gate open": 86
+   },
+   "N445": {
+    "says 100": 5,
+    "says 0": 84,
+    "other": 1,
+    "read as 99 + 1 or 1 + 99": 90,
+    "gate open": 86
+   },
+   "N154": {
+    "says 100": 5,
+    "says 0": 84,
+    "other": 1,
+    "read as 99 + 1 or 1 + 99": 90,
+    "gate open": 86
+   },
+   "N268": {
+    "says 100": 5,
+    "says 0": 84,
+    "other": 1,
+    "read as 99 + 1 or 1 + 99": 90,
+    "gate open": 86
+   },
+   "N336": {
+    "says 100": 5,
+    "says 0": 84,
+    "other": 1,
+    "read as 99 + 1 or 1 + 99": 90,
+    "gate open": 86
+   }
+  }
+ }
+}

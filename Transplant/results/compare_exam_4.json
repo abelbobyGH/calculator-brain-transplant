@@ -1,0 +1,280 @@
+{
+ "qwen": {
+  "sums_right": 0.288,
+  "interval": [
+   0.261,
+   0.317
+  ],
+  "+": 0.292,
+  "-": 0.266,
+  "*": 0.31,
+  "+ and - up to 3 digits": 0.362,
+  "+ and - with 4 digits": 0.163,
+  "near_same": 250,
+  "chat_same": 619,
+  "chat_only_a_number": 0,
+  "chat_surprise": 0.48973195764249383,
+  "worst_sentences": [
+   [
+    0.02,
+    "On Friday # tickets were sold, on Saturday #. What is the total for both days?"
+   ],
+   [
+    0.09,
+    "# boxes, # pens in each box. How many pens?"
+   ],
+   [
+    0.11,
+    "Sum up # and # for me."
+   ],
+   [
+    0.12,
+    "The first bag weighs # grams and the second # grams. What do they weigh together?"
+   ],
+   [
+    0.13,
+    "A road is # km long and we have driven # km. How many km are left?"
+   ],
+   [
+    0.14,
+    "A cinema has # rows with # seats per row. How many seats does it have?"
+   ]
+  ],
+  "off_by": {
+   "wrong": 712,
+   "just_a_number": 320,
+   "at most 2 digits wrong": 97
+  }
+ },
+ "transplant": {
+  "sums_right": 0.844,
+  "interval": [
+   0.82,
+   0.865
+  ],
+  "+": 0.827,
+  "-": 0.784,
+  "*": 0.929,
+  "+ and - up to 3 digits": 0.833,
+  "+ and - with 4 digits": 0.764,
+  "near_same": 249,
+  "chat_same": 619,
+  "chat_only_a_number": 0,
+  "worst_sentences": [
+   [
+    0.11,
+    "Sum up # and # for me."
+   ],
+   [
+    0.23,
+    "What remains if I take # off #?"
+   ],
+   [
+    0.56,
+    "What is left of # after removing #?"
+   ],
+   [
+    0.64,
+    "One ticket is # rupees. What is the price of # tickets?"
+   ],
+   [
+    0.84,
+    "What would # and # be in total?"
+   ],
+   [
+    1.0,
+    "# * # gives?"
+   ]
+  ],
+  "off_by": {
+   "wrong": 156,
+   "just_a_number": 99,
+   "at most 2 digits wrong": 12
+  }
+ },
+ "untrained_0": {
+  "sums_right": 0.037,
+  "interval": [
+   0.027,
+   0.051
+  ],
+  "+": 0.045,
+  "-": 0.025,
+  "*": 0.043,
+  "+ and - up to 3 digits": 0.036,
+  "+ and - with 4 digits": 0.031,
+  "near_same": 249,
+  "chat_same": 619,
+  "chat_only_a_number": 0,
+  "worst_sentences": [
+   [
+    0.0,
+    "# * # gives?"
+   ],
+   [
+    0.0,
+    "# + # gives?"
+   ],
+   [
+    0.0,
+    "# - # gives?"
+   ],
+   [
+    0.0,
+    "# boxes, # pens in each box. How many pens?"
+   ],
+   [
+    0.0,
+    "A cinema has # rows with # seats per row. How many seats does it have?"
+   ],
+   [
+    0.0,
+    "A road is # km long and we have driven # km. How many km are left?"
+   ]
+  ],
+  "off_by": {
+   "wrong": 963,
+   "just_a_number": 906,
+   "at most 2 digits wrong": 12
+  }
+ },
+ "untrained_1": {
+  "sums_right": 0.037,
+  "interval": [
+   0.027,
+   0.051
+  ],
+  "+": 0.045,
+  "-": 0.025,
+  "*": 0.043,
+  "+ and - up to 3 digits": 0.036,
+  "+ and - with 4 digits": 0.031,
+  "near_same": 249,
+  "chat_same": 619,
+  "chat_only_a_number": 0,
+  "worst_sentences": [
+   [
+    0.0,
+    "# * # gives?"
+   ],
+   [
+    0.0,
+    "# + # gives?"
+   ],
+   [
+    0.0,
+    "# - # gives?"
+   ],
+   [
+    0.0,
+    "# boxes, # pens in each box. How many pens?"
+   ],
+   [
+    0.0,
+    "A cinema has # rows with # seats per row. How many seats does it have?"
+   ],
+   [
+    0.0,
+    "A road is # km long and we have driven # km. How many km are left?"
+   ]
+  ],
+  "off_by": {
+   "wrong": 963,
+   "just_a_number": 906,
+   "at most 2 digits wrong": 22
+  }
+ },
+ "untrained_2": {
+  "sums_right": 0.037,
+  "interval": [
+   0.027,
+   0.051
+  ],
+  "+": 0.045,
+  "-": 0.025,
+  "*": 0.043,
+  "+ and - up to 3 digits": 0.036,
+  "+ and - with 4 digits": 0.031,
+  "near_same": 249,
+  "chat_same": 619,
+  "chat_only_a_number": 0,
+  "worst_sentences": [
+   [
+    0.0,
+    "# * # gives?"
+   ],
+   [
+    0.0,
+    "# + # gives?"
+   ],
+   [
+    0.0,
+    "# - # gives?"
+   ],
+   [
+    0.0,
+    "# boxes, # pens in each box. How many pens?"
+   ],
+   [
+    0.0,
+    "A cinema has # rows with # seats per row. How many seats does it have?"
+   ],
+   [
+    0.0,
+    "A road is # km long and we have driven # km. How many km are left?"
+   ]
+  ],
+  "off_by": {
+   "wrong": 963,
+   "just_a_number": 906,
+   "at most 2 digits wrong": 12
+  }
+ },
+ "finetuned": {
+  "sums_right": 0.841,
+  "interval": [
+   0.817,
+   0.862
+  ],
+  "+": 0.946,
+  "-": 0.775,
+  "*": 0.814,
+  "+ and - up to 3 digits": 0.887,
+  "+ and - with 4 digits": 0.809,
+  "near_same": 37,
+  "chat_same": 198,
+  "chat_only_a_number": 20,
+  "chat_surprise": 0.5275053025081131,
+  "worst_sentences": [
+   [
+    0.06,
+    "What remains if I take # off #?"
+   ],
+   [
+    0.66,
+    "# boxes, # pens in each box. How many pens?"
+   ],
+   [
+    0.8,
+    "A cinema has # rows with # seats per row. How many seats does it have?"
+   ],
+   [
+    0.81,
+    "One ticket is # rupees. What is the price of # tickets?"
+   ],
+   [
+    0.85,
+    "{n} swims # metres a day. How many metres is that in # days?"
+   ],
+   [
+    0.86,
+    "What do you get from # times #?"
+   ]
+  ],
+  "off_by": {
+   "wrong": 159,
+   "just_a_number": 159,
+   "at most 2 digits wrong": 79
+  }
+ }
+}

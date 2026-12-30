@@ -1,0 +1,51 @@
+{
+  "all 3-digit x 3-digit (-999..999)": {
+    "n": 3996001,
+    "wrong": 0,
+    "max_column_sum": 260,
+    "network_steps_per_problem": 19.0
+  },
+  "random 4-digit x 4-digit": {
+    "n": 100000,
+    "wrong": 0,
+    "max_column_sum": 294,
+    "network_steps_per_problem": 33.0
+  },
+  "random 6-digit x 6-digit": {
+    "n": 100000,
+    "wrong": 0,
+    "max_column_sum": 399,
+    "network_steps_per_problem": 73.0
+  },
+  "random 8-digit x 5-digit": {
+    "n": 50000,
+    "wrong": 0,
+    "max_column_sum": 346,
+    "network_steps_per_problem": 81.0
+  },
+  "random 11-digit x 11-digit": {
+    "n": 20000,
+    "wrong": 0,
+    "max_column_sum": 603,
+    "network_steps_per_problem": 243.0
+  },
+  "random 40-digit x 11-digit": {
+    "n": 5000,
+    "wrong": 0,
+    "max_column_sum": 605,
+    "network_steps_per_problem": 881.0
+  },
+  "random 100-digit x 3-digit": {
+    "n": 5000,
+    "wrong": 0,
+    "max_column_sum": 267,
+    "network_steps_per_problem": 601.0
+  },
+  "11 nines squared": {
+    "ok": true,
+    "max_column_sum": 980
+  },
+  "12 nines squared": {
+    "refused": "the shorter number may have at most 11 digits"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "checkpoint": "runs/signed/deepwide_warm.pth",
+  "hidden": [
+    1024,
+    1024,
+    1024,
+    1024
+  ],
+  "signed": true,
+  "ops": {
+    "+": {
+      "test_exact": 1.0,
+      "all_exact": 1.0,
+      "seen_exact": 1.0,
+      "unseen_exact": 1.0,
+      "n_all": 3996001,
+      "n_seen": 1200000,
+      "n_wrong": 0,
+      "position_accuracy": {
+        "sign": 1.0,
+        "thousands": 1.0,
+        "hundreds": 1.0,
+        "tens": 1.0,
+        "units": 1.0
+      },
+      "by_sign_case": {
+        "a>=0, b>=0": 1.0,
+        "a>=0, b<0": 1.0,
+        "a<0, b>=0": 1.0,
+        "a<0, b<0": 1.0
+      }
+    },
+    "-": {
+      "test_exact": 1.0,
+      "all_exact": 1.0,
+      "seen_exact": 1.0,
+      "unseen_exact": 1.0,
+      "n_all": 3996001,
+      "n_seen": 1200000,
+      "n_wrong": 0,
+      "position_accuracy": {
+        "sign": 1.0,
+        "thousands": 1.0,
+        "hundreds": 1.0,
+        "tens": 1.0,
+        "units": 1.0
+      },
+      "by_sign_case": {
+        "a>=0, b>=0": 1.0,
+        "a>=0, b<0": 1.0,
+        "a<0, b>=0": 1.0,
+        "a<0, b<0": 1.0
+      }
+    },
+    "*": {
+      "test_exact": 1.0,
+      "all_exact": 1.0,
+      "seen_exact": 1.0,
+      "unseen_exact": null,
+      "n_all": 39601,
+      "n_seen": 39601,
+      "n_wrong": 0,
+      "position_accuracy": {
+        "sign": 1.0,
+        "thousands": 1.0,
+        "hundreds": 1.0,
+        "tens": 1.0,
+        "units": 1.0
+      },
+      "by_sign_case": {
+        "a>=0, b>=0": 1.0,
+        "a>=0, b<0": 1.0,
+        "a<0, b>=0": 1.0,
+        "a<0, b<0": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+Fmt(+,- on +-9999, * on +-99, 85 inputs, 5 output digits) | model [512, 512]: 333,364 params | 4,594,015 training rows/epoch | 40 epochs
+ep   0 | val exact 46.5383% | + 19.51% - 20.10% * 100.00%
+ep   1 | loss 5.2038 | val exact 67.6200% | + 51.08% - 51.78% * 100.00% | 38.2s | remaining 24m 48s
+ep   2 | loss 1.1108 | val exact 82.6833% | + 73.17% - 74.88% * 100.00% | 38.2s | remaining 24m 10s
+ep   3 | loss 0.3806 | val exact 96.7583% | + 94.54% - 95.73% * 100.00% | 37.6s | remaining 23m 25s
+ep   4 | loss 0.0922 | val exact 99.7517% | + 99.59% - 99.66% * 100.00% | 37.2s | remaining 22m 40s
+ep   5 | loss 0.0215 | val exact 99.9500% | + 99.92% - 99.92% * 100.00% | 36.0s | remaining 21m 49s
+ep   6 | loss 0.0109 | val exact 99.9700% | + 99.96% - 99.95% * 100.00% | 35.3s | remaining 21m 00s
+ep   7 | loss 0.0107 | val exact 99.9583% | + 99.97% - 99.92% * 99.99% | 36.9s | remaining 20m 22s
+ep   8 | loss 0.0119 | val exact 99.9850% | + 99.98% - 99.97% * 100.00% | 35.9s | remaining 19m 40s
+ep   9 | loss 0.0132 | val exact 99.9517% | + 99.94% - 99.92% * 99.99% | 35.5s | remaining 18m 58s
+ep  10 | loss 0.0135 | val exact 99.9600% | + 99.95% - 99.93% * 99.99% | 36.7s | remaining 18m 22s
+ep  11 | loss 0.0143 | val exact 99.9633% | + 99.94% - 99.94% * 100.00% | 37.3s | remaining 17m 46s
+ep  12 | loss 0.0136 | val exact 99.9000% | + 99.90% - 99.91% * 99.89% | 36.7s | remaining 17m 10s
+ep  13 | loss 0.0131 | val exact 99.9367% | + 99.97% - 99.97% * 99.87% | 36.0s | remaining 16m 31s
+ep  14 | loss 0.0123 | val exact 99.9333% | + 99.92% - 99.87% * 100.00% | 35.7s | remaining 15m 53s
+ep  15 | loss 0.0122 | val exact 99.9783% | + 99.97% - 99.97% * 100.00% | 35.8s | remaining 15m 15s
+ep  16 | loss 0.0115 | val exact 99.9583% | + 99.97% - 99.96% * 99.95% | 36.2s | remaining 14m 37s
+ep  17 | loss 0.0108 | val exact 99.9517% | + 99.94% - 99.91% * 100.00% | 36.4s | remaining 14m 00s
+ep  18 | loss 0.0098 | val exact 99.9883% | + 99.99% - 99.97% * 100.00% | 36.1s | remaining 13m 23s
+ep  19 | loss 0.0098 | val exact 99.9150% | + 99.98% - 99.98% * 99.78% | 37.2s | remaining 12m 48s
+ep  20 | loss 0.0084 | val exact 99.9700% | + 99.96% - 99.95% * 100.00% | 37.1s | remaining 12m 11s
+ep  21 | loss 0.0080 | val exact 99.9950% | + 99.99% - 99.99% * 100.00% | 37.5s | remaining 11m 36s
+ep  22 | loss 0.0072 | val exact 100.0000% | + 100.00% - 100.00% * 100.00% | 37.3s | remaining 11m 00s
+ep  23 | loss 0.0062 | val exact 99.8917% | + 99.97% - 99.97% * 99.73% | 37.4s | remaining 10m 23s
+ep  24 | loss 0.0059 | val exact 99.9867% | + 99.98% - 99.98% * 100.00% | 38.6s | remaining 09m 48s
+ep  25 | loss 0.0047 | val exact 99.9933% | + 99.99% - 99.99% * 100.00% | 37.9s | remaining 09m 12s
+ep  26 | loss 0.0043 | val exact 99.8850% | + 99.96% - 99.92% * 99.77% | 36.7s | remaining 08m 35s
+ep  27 | loss 0.0034 | val exact 99.9767% | + 99.97% - 99.96% * 100.00% | 36.9s | remaining 07m 58s
+ep  28 | loss 0.0027 | val exact 99.9933% | + 99.99% - 99.98% * 100.00% | 37.1s | remaining 07m 22s
+ep  29 | loss 0.0020 | val exact 100.0000% | + 100.00% - 100.00% * 100.00% | 38.3s | remaining 06m 45s
+ep  30 | loss 0.0013 | val exact 99.9917% | + 99.98% - 99.99% * 100.00% | 37.0s | remaining 06m 08s
+ep  31 | loss 0.0010 | val exact 99.9983% | + 99.99% - 100.00% * 100.00% | 37.1s | remaining 05m 32s
+ep  32 | loss 0.0005 | val exact 100.0000% | + 100.00% - 100.00% * 100.00% | 37.6s | remaining 04m 55s
+ep  33 | loss 0.0003 | val exact 100.0000% | + 100.00% - 100.00% * 100.00% | 38.9s | remaining 04m 18s
+ep  34 | loss 0.0002 | val exact 100.0000% | + 100.00% - 100.00% * 100.00% | 36.1s | remaining 03m 41s
+ep  35 | loss 0.0001 | val exact 100.0000% | + 100.00% - 100.00% * 100.00% | 36.1s | remaining 03m 04s
+ep  36 | loss 0.0001 | val exact 100.0000% | + 100.00% - 100.00% * 100.00% | 36.3s | remaining 02m 27s
+ep  37 | loss 0.0000 | val exact 100.0000% | + 100.00% - 100.00% * 100.00% | 35.7s | remaining 01m 50s
+ep  38 | loss 0.0000 | val exact 100.0000% | + 100.00% - 100.00% * 100.00% | 37.3s | remaining 01m 13s
+ep  39 | loss 0.0000 | val exact 100.0000% | + 100.00% - 100.00% * 100.00% | 36.0s | remaining 00m 36s
+ep  40 | loss 0.0000 | val exact 100.0000% | + 100.00% - 100.00% * 100.00% | 36.0s | remaining 00m 00s
+Best val exact accuracy 100.0000% -> runs/d4_warm.pth (total 24m 33s)

@@ -1,0 +1,91 @@
+{
+ "validation": {
+  "operation": {
+   "layer 14, 1 queries": 0.9440000057220459,
+   "layer 14, 4 queries": 0.9633333086967468,
+   "layer 18, 1 queries": 0.9446666836738586,
+   "layer 18, 4 queries": 0.9459999799728394
+  },
+  "gate": {
+   "layer 14, 1 queries": {
+    "sums_on": 0.828000009059906,
+    "threshold": 6.181807994842529,
+    "near_misses_on": 0.0013513513840734959,
+    "chat_on": 0.0,
+    "near_misses_on_without_two_number_rule": 0.054054055362939835
+   },
+   "layer 14, 4 queries": {
+    "sums_on": 0.9413333535194397,
+    "threshold": 5.229685306549072,
+    "near_misses_on": 0.0,
+    "chat_on": 0.0,
+    "near_misses_on_without_two_number_rule": 0.054054055362939835
+   },
+   "layer 18, 1 queries": {
+    "sums_on": 0.6726666688919067,
+    "threshold": 4.193448066711426,
+    "near_misses_on": 0.006756756920367479,
+    "chat_on": 0.0,
+    "near_misses_on_without_two_number_rule": 0.07027027010917664
+   },
+   "layer 18, 4 queries": {
+    "sums_on": 0.7593333125114441,
+    "threshold": 6.216339588165283,
+    "near_misses_on": 0.0013513513840734959,
+    "chat_on": 0.0,
+    "near_misses_on_without_two_number_rule": 0.0486486479640007
+   }
+  }
+ },
+ "layers": {
+  "numbers": 1,
+  "operation": 14,
+  "gate": 14
+ },
+ "final": {
+  "train": {
+   "read_right": 1.0,
+   "with_suffix": 1.0,
+   "without_suffix": 1.0,
+   "two_numbers_rule_ok": 1.0,
+   "gate_open": 0.9962,
+   "all_of_it": 0.9962,
+   "examples": [
+    "A packet contains 0 flowers. How many flowers are in 1 packets? -> 0 * 1, two numbers: True, gate: False",
+    "1-1882 = Reply with only the number. -> 1 - 1882, two numbers: True, gate: False",
+    "Do you know 9654-39? -> 9654 - 39, two numbers: True, gate: False",
+    "Find 12 scaled up 0 times, please. Reply with only the number. -> 12 * 0, two numbers: True, gate: False",
+    "I need 3-204. Reply with only the number. -> 3 - 204, two numbers: True, gate: False",
+    "What is 789 + 5360? -> 789 + 5360, two numbers: True, gate: False",
+    "Add 416 and 8381. Reply with only the number. -> 416 + 8381, two numbers: True, gate: False",
+    "Add 4316 and 2. Reply with only the number. -> 4316 + 2, two numbers: True, gate: False",
+    "1-94 equals what? Reply with only the number. -> 1 - 94, two numbers: True, gate: False",
+    "Add 108 and 4805. Reply with only the number. -> 108 + 4805, two numbers: True, gate: False",
+    "What is 38 + 770? Reply with only the number. -> 38 + 770, two numbers: True, gate: False",
+    "Add 737 and 9025. -> 737 + 9025, two numbers: True, gate: False"
+   ]
+  },
+  "val": {
+   "read_right": 0.9633,
+   "with_suffix": 0.9653,
+   "without_suffix": 0.9613,
+   "two_numbers_rule_ok": 1.0,
+   "gate_open": 0.9413,
+   "all_of_it": 0.9047,
+   "examples": [
+    "Work out the value of 9 - 4 Reply with only the number. -> 9 - 4, two numbers: True, gate: False",
+    "Work out the value of 5 - 3132 Reply with only the number. -> 5 - 3132, two numbers: True, gate: False",
+    "Tell me the total of 5 and 7266. -> 5 + 7266, two numbers: True, gate: False",
+    "Could you tell me what 0 and 36 make? Reply with only the number. -> 0 + 36, two numbers: True, gate: False",
+    "Tell me the total of 2 and 2896. Reply with only the number. -> 2 + 2896, two numbers: True, gate: False",
+    "What number is 2809 more than 3814? Reply with only the number. -> 2809 - 3814, two numbers: True, gate: True",
+    "What number is 69 less than 7471? -> 69 - 7471, two numbers: True, gate: True",
+    "What number is 0 more than 7456? Reply with only the number. -> 0 - 7456, two numbers: True, gate: True",
+    "I owe 9764 and I have 1. What is my balance after paying? Reply with only the number. -> 9764 - 1, two numbers: True, gate: True",
+    "Tell me the total of 96 and 520. Reply with only the number. -> 96 + 520, two numbers: True, gate: False",
+    "Tell me the total of 69 and 2661. -> 69 + 2661, two numbers: True, gate: False",
+    "Work out the value of 7552 - 9162 Reply with only the number. -> 7552 - 9162, two numbers: True, gate: False"
+   ]
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "validation": {
+  "operation": {
+   "layer 14, 1 queries": 0.9633333086967468,
+   "layer 14, 4 queries": 0.9679999947547913,
+   "layer 18, 1 queries": 0.9726666808128357,
+   "layer 18, 4 queries": 0.9480000138282776
+  },
+  "gate": {
+   "layer 14, 1 queries": {
+    "sums_on": 0.9313333630561829,
+    "threshold": 2.5934841632843018,
+    "near_misses_on": 0.006451612804085016,
+    "chat_on": 0.0,
+    "near_misses_on_without_the_fixed_rules": 0.17741934955120087
+   },
+   "layer 14, 4 queries": {
+    "sums_on": 0.9980000257492065,
+    "threshold": 0.0,
+    "near_misses_on": 0.000806451600510627,
+    "chat_on": 0.0,
+    "near_misses_on_without_the_fixed_rules": 0.15241935849189758
+   },
+   "layer 18, 1 queries": {
+    "sums_on": 0.9046666622161865,
+    "threshold": 0.9961163997650146,
+    "near_misses_on": 0.006451612804085016,
+    "chat_on": 0.0,
+    "near_misses_on_without_the_fixed_rules": 0.16370967030525208
+   },
+   "layer 18, 4 queries": {
+    "sums_on": 0.9233333468437195,
+    "threshold": 2.1988840103149414,
+    "near_misses_on": 0.006451612804085016,
+    "chat_on": 0.0,
+    "near_misses_on_without_the_fixed_rules": 0.1459677368402481
+   }
+  }
+ },
+ "layers": {
+  "numbers": 1,
+  "operation": 18,
+  "gate": 14
+ },
+ "final": {
+  "train": {
+   "read_right": 1.0,
+   "with_suffix": 1.0,
+   "without_suffix": 1.0,
+   "two_numbers_rule_ok": 1.0,
+   "gate_open": 1.0,
+   "all_of_it": 1.0,
+   "examples": []
+  },
+  "val": {
+   "read_right": 0.9727,
+   "with_suffix": 0.9792,
+   "without_suffix": 0.9658,
+   "two_numbers_rule_ok": 1.0,
+   "gate_open": 0.998,
+   "all_of_it": 0.9707,
+   "examples": [
+    "A box holds 3 pens and I buy 75 boxes. How many pens do I get? Reply with only the number. -> 3 + 75, two numbers: True, gate: True",
+    "6084 more than 264 is what number? -> 6084 - 264, two numbers: True, gate: True",
+    "One ticket is 28 rupees. What is the price of 1 tickets? -> 28 * 1, two numbers: True, gate: False",
+    "A box holds 16 pens and I buy 13 boxes. How many pens do I get? -> 16 + 13, two numbers: True, gate: True",
+    "Let me know what 26 take away 2716 is. -> 2716 - 26, two numbers: True, gate: True",
+    "A box holds 48 pens and I buy 7 boxes. How many pens do I get? Reply with only the number. -> 48 + 7, two numbers: True, gate: True",
+    "A box holds 37 pens and I buy 31 boxes. How many pens do I get? Reply with only the number. -> 37 + 31, two numbers: True, gate: True",
+    "What number is 7826 more than 95? -> 7826 - 95, two numbers: True, gate: True",
+    "I owe 5477 and I have 923. What is my balance after paying? -> 5477 + 923, two numbers: True, gate: True",
+    "A box holds 22 pens and I buy 2 boxes. How many pens do I get? -> 22 + 2, two numbers: True, gate: True",
+    "I owe 5 and I have 6012. What is my balance after paying? Reply with only the number. -> 5 + 6012, two numbers: True, gate: True",
+    "Sum up 5812 and 6288 for me. -> 5812 + 6288, two numbers: True, gate: False"
+   ]
+  }
+ }
+}

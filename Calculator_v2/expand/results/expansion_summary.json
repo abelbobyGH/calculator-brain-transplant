@@ -1,0 +1,344 @@
+{
+  "small": {
+    "hidden": [
+      512,
+      512
+    ],
+    "parameters": 316970,
+    "weights": 315904,
+    "zero_weights": 0,
+    "zero_fraction": 0.0
+  },
+  "deeper": {
+    "steps": [
+      {
+        "layer": 1,
+        "recycled": 45,
+        "dead_neurons": [
+          3,
+          22,
+          30,
+          33,
+          37,
+          41,
+          64,
+          65,
+          71,
+          74,
+          92,
+          117,
+          124,
+          128,
+          136,
+          153,
+          174,
+          199,
+          203,
+          205,
+          219,
+          225,
+          226,
+          227,
+          242,
+          294,
+          311,
+          328,
+          343,
+          347,
+          348,
+          395,
+          402,
+          405,
+          418,
+          434,
+          437,
+          439,
+          455,
+          457,
+          463,
+          468,
+          472,
+          473,
+          496
+        ],
+        "op": "recycle"
+      },
+      {
+        "after_layer": 0,
+        "rank_used": 512,
+        "of_dims": 512,
+        "split_width": 1024,
+        "variance_top10": [
+          0.1477,
+          0.0386,
+          0.0304,
+          0.0271,
+          0.0267,
+          0.0257,
+          0.0245,
+          0.0233,
+          0.0231,
+          0.0225
+        ],
+        "dims_for_99pct_variance": 307,
+        "op": "deepen"
+      },
+      {
+        "after_layer": 2,
+        "rank_used": 467,
+        "of_dims": 512,
+        "split_width": 934,
+        "variance_top10": [
+          0.2295,
+          0.0917,
+          0.0699,
+          0.0498,
+          0.0401,
+          0.0363,
+          0.0265,
+          0.0243,
+          0.0229,
+          0.0202
+        ],
+        "dims_for_99pct_variance": 262,
+        "cloned_to": 1024,
+        "op": "deepen"
+      }
+    ],
+    "weights": {
+      "hidden": [
+        512,
+        1024,
+        512,
+        1024
+      ],
+      "parameters": 1651242,
+      "weights": 1648128,
+      "zero_weights": 0,
+      "zero_fraction": 0.0
+    },
+    "verification": {
+      "problems": 2010000,
+      "identical_answers": 2010000,
+      "identical_fraction": 1.0,
+      "max_abs_logit_diff": 0.0003814697265625,
+      "small_correct": 2009999,
+      "big_correct": 2009999
+    }
+  },
+  "wider": {
+    "steps": [
+      {
+        "layer": 1,
+        "recycled": 45,
+        "dead_neurons": [
+          3,
+          22,
+          30,
+          33,
+          37,
+          41,
+          64,
+          65,
+          71,
+          74,
+          92,
+          117,
+          124,
+          128,
+          136,
+          153,
+          174,
+          199,
+          203,
+          205,
+          219,
+          225,
+          226,
+          227,
+          242,
+          294,
+          311,
+          328,
+          343,
+          347,
+          348,
+          395,
+          402,
+          405,
+          418,
+          434,
+          437,
+          439,
+          455,
+          457,
+          463,
+          468,
+          472,
+          473,
+          496
+        ],
+        "op": "recycle"
+      },
+      {
+        "layer": 0,
+        "from": 512,
+        "to": 1024,
+        "op": "widen"
+      },
+      {
+        "layer": 1,
+        "from": 512,
+        "to": 1024,
+        "op": "widen"
+      }
+    ],
+    "weights": {
+      "hidden": [
+        1024,
+        1024
+      ],
+      "parameters": 1158186,
+      "weights": 1156096,
+      "zero_weights": 0,
+      "zero_fraction": 0.0
+    },
+    "verification": {
+      "problems": 2010000,
+      "identical_answers": 2010000,
+      "identical_fraction": 1.0,
+      "max_abs_logit_diff": 0.0002899169921875,
+      "small_correct": 2009999,
+      "big_correct": 2009999
+    }
+  },
+  "deep_wide": {
+    "steps": [
+      {
+        "layer": 1,
+        "recycled": 45,
+        "dead_neurons": [
+          3,
+          22,
+          30,
+          33,
+          37,
+          41,
+          64,
+          65,
+          71,
+          74,
+          92,
+          117,
+          124,
+          128,
+          136,
+          153,
+          174,
+          199,
+          203,
+          205,
+          219,
+          225,
+          226,
+          227,
+          242,
+          294,
+          311,
+          328,
+          343,
+          347,
+          348,
+          395,
+          402,
+          405,
+          418,
+          434,
+          437,
+          439,
+          455,
+          457,
+          463,
+          468,
+          472,
+          473,
+          496
+        ],
+        "op": "recycle"
+      },
+      {
+        "after_layer": 0,
+        "rank_used": 512,
+        "of_dims": 512,
+        "split_width": 1024,
+        "variance_top10": [
+          0.1477,
+          0.0386,
+          0.0304,
+          0.0271,
+          0.0267,
+          0.0257,
+          0.0245,
+          0.0233,
+          0.0231,
+          0.0225
+        ],
+        "dims_for_99pct_variance": 307,
+        "op": "deepen"
+      },
+      {
+        "after_layer": 2,
+        "rank_used": 467,
+        "of_dims": 512,
+        "split_width": 934,
+        "variance_top10": [
+          0.2295,
+          0.0917,
+          0.0699,
+          0.0498,
+          0.0401,
+          0.0363,
+          0.0265,
+          0.0243,
+          0.0229,
+          0.0202
+        ],
+        "dims_for_99pct_variance": 262,
+        "cloned_to": 1024,
+        "op": "deepen"
+      },
+      {
+        "layer": 0,
+        "from": 512,
+        "to": 1024,
+        "op": "widen"
+      },
+      {
+        "layer": 2,
+        "from": 512,
+        "to": 1024,
+        "op": "widen"
+      }
+    ],
+    "weights": {
+      "hidden": [
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "parameters": 3257386,
+      "weights": 3253248,
+      "zero_weights": 0,
+      "zero_fraction": 0.0
+    },
+    "verification": {
+      "problems": 2010000,
+      "identical_answers": 2010000,
+      "identical_fraction": 1.0,
+      "max_abs_logit_diff": 0.000396728515625,
+      "small_correct": 2009999,
+      "big_correct": 2009999
+    }
+  }
+}

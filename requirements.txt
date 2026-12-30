@@ -1,0 +1,7 @@
+# Tested with Python 3.13 on Windows. For the graphics card, install torch from https://pytorch.org first.
+torch>=2.6
+transformers>=5.22
+numpy>=2.2
+# only for the probing scripts and figures
+scikit-learn>=1.6
+matplotlib>=3.10

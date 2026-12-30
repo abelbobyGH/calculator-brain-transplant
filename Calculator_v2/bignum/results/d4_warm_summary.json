@@ -1,0 +1,80 @@
+{
+  "checkpoint": "runs/d4_warm.pth",
+  "fmt": {
+    "digits": 4,
+    "mul_digits": 2
+  },
+  "hidden": [
+    512,
+    512
+  ],
+  "ops": {
+    "+": {
+      "n": 399960001,
+      "exhaustive": true,
+      "exact": 1.0,
+      "n_wrong": 0,
+      "seen_exact": 1.0,
+      "n_seen": 1791774,
+      "unseen_exact": 1.0,
+      "by_longest_operand_digits": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "position_accuracy": {
+        "sign": 1.0,
+        "10^4": 1.0,
+        "10^3": 1.0,
+        "10^2": 1.0,
+        "10^1": 1.0,
+        "10^0": 1.0
+      }
+    },
+    "-": {
+      "n": 399960001,
+      "exhaustive": true,
+      "exact": 1.0,
+      "n_wrong": 0,
+      "seen_exact": 1.0,
+      "n_seen": 1791744,
+      "unseen_exact": 1.0,
+      "by_longest_operand_digits": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "position_accuracy": {
+        "sign": 1.0,
+        "10^4": 1.0,
+        "10^3": 1.0,
+        "10^2": 1.0,
+        "10^1": 1.0,
+        "10^0": 1.0
+      }
+    },
+    "*": {
+      "n": 39601,
+      "exhaustive": true,
+      "exact": 1.0,
+      "n_wrong": 0,
+      "seen_exact": 1.0,
+      "n_seen": 39601,
+      "unseen_exact": null,
+      "by_longest_operand_digits": {
+        "1": 1.0,
+        "2": 1.0
+      },
+      "position_accuracy": {
+        "sign": 1.0,
+        "10^4": 1.0,
+        "10^3": 1.0,
+        "10^2": 1.0,
+        "10^1": 1.0,
+        "10^0": 1.0
+      }
+    }
+  }
+}

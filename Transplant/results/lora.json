@@ -1,0 +1,63 @@
+{
+ "args": {
+  "minutes": 40.0,
+  "rank": 8,
+  "targets": "qv",
+  "lr": 0.001,
+  "bs": 36,
+  "checks": 8,
+  "out": "lora"
+ },
+ "trainable": 540672,
+ "history": [
+  {
+   "minutes": 5.0,
+   "steps": 547,
+   "sums_seen": 13128,
+   "validation": 0.7533333333333333
+  },
+  {
+   "minutes": 10.0,
+   "steps": 1097,
+   "sums_seen": 26328,
+   "validation": 0.8033333333333333
+  },
+  {
+   "minutes": 15.01,
+   "steps": 1644,
+   "sums_seen": 39456,
+   "validation": 0.76
+  },
+  {
+   "minutes": 20.0,
+   "steps": 2194,
+   "sums_seen": 52656,
+   "validation": 0.81
+  },
+  {
+   "minutes": 25.0,
+   "steps": 2742,
+   "sums_seen": 65808,
+   "validation": 0.8566666666666667
+  },
+  {
+   "minutes": 30.0,
+   "steps": 3290,
+   "sums_seen": 78960,
+   "validation": 0.84
+  },
+  {
+   "minutes": 35.0,
+   "steps": 3848,
+   "sums_seen": 92352,
+   "validation": 0.8633333333333333
+  },
+  {
+   "minutes": 40.0,
+   "steps": 4406,
+   "sums_seen": 105744,
+   "validation": 0.87
+  }
+ ],
+ "peak_gpu_mb": 3052
+}
